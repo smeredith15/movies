@@ -2082,5 +2082,14 @@
     "venue": "theater",
     "picker": "joint",
     "consumesTurn": false
+  },
+  {
+    "id": "w_mx8e712hq0q0j",
+    "date": "2026-12-04",
+    "title": "Violent Night 2",
+    "movieId": "violent-night-2-2026",
+    "venue": "theater",
+    "picker": "joint",
+    "consumesTurn": false
   }
 ]
