@@ -2091,5 +2091,14 @@
     "venue": "theater",
     "picker": "joint",
     "consumesTurn": false
+  },
+  {
+    "id": "w_mxb9cn2duvm93",
+    "date": "2026-12-06",
+    "title": "Entourage",
+    "movieId": "entourage-2015",
+    "venue": "home",
+    "picker": "joint",
+    "consumesTurn": false
   }
 ]
