@@ -2109,5 +2109,14 @@
     "venue": "home",
     "picker": "her",
     "consumesTurn": true
+  },
+  {
+    "id": "w_mxjwrntauvqip",
+    "date": "2026-12-12",
+    "title": "The Man with the Bag",
+    "movieId": "the-man-with-the-bag-2026",
+    "venue": "home",
+    "picker": "her",
+    "consumesTurn": true
   }
 ]
