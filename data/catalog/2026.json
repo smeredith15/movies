@@ -84092,5 +84092,143 @@
       }
     ],
     "detailsUpdated": "2026-11-23T19:36:37.543Z"
+  },
+  {
+    "id": "tmdb-9562-2026",
+    "title": "Timeline",
+    "kind": "theatrical",
+    "festivalDate": "2003-11-19",
+    "usLimitedDate": null,
+    "usTheatricalDate": "2003-11-26",
+    "homeDate": null,
+    "isForeignLanguage": false,
+    "isDocumentary": false,
+    "hadUSTheatricalRelease": true,
+    "services": [],
+    "poster": null,
+    "sources": [
+      "added by hand"
+    ],
+    "tmdbId": 9562,
+    "computedYear": 2003,
+    "confidence": "high",
+    "evidence": [
+      "Available in the US on 2003-11-26."
+    ],
+    "needsReview": false,
+    "manual": true,
+    "tmdbVerified": true,
+    "tmdbNote": "TMDB id 9562 set by hand.",
+    "titleWas": "TMDB 9562",
+    "imdbId": "tt0300556",
+    "overview": "A group of archaeological students become trapped in the past when they go there to retrieve their professor. The group must survive in 14th century France long enough to be rescued.",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "cast": [
+      {
+        "name": "Paul Walker",
+        "character": "Chris Johnston",
+        "order": 0
+      },
+      {
+        "name": "Frances O'Connor",
+        "character": "Kate Ericson",
+        "order": 1
+      },
+      {
+        "name": "Gerard Butler",
+        "character": "Andre Marek",
+        "order": 2
+      },
+      {
+        "name": "Billy Connolly",
+        "character": "Professor E.A. Johnston",
+        "order": 3
+      },
+      {
+        "name": "David Thewlis",
+        "character": "Robert Doniger",
+        "order": 4
+      },
+      {
+        "name": "Anna Friel",
+        "character": "Lady Claire",
+        "order": 5
+      },
+      {
+        "name": "Neal McDonough",
+        "character": "Frank Gordon",
+        "order": 6
+      },
+      {
+        "name": "Matt Craven",
+        "character": "Steven Kramer",
+        "order": 7
+      },
+      {
+        "name": "Ethan Embry",
+        "character": "Josh Stern",
+        "order": 8
+      },
+      {
+        "name": "Michael Sheen",
+        "character": "Lord Oliver",
+        "order": 9
+      },
+      {
+        "name": "Lambert Wilson",
+        "character": "Lord Arnaut",
+        "order": 10
+      },
+      {
+        "name": "Marton Csokas",
+        "character": "Sir William De Kere / William Decker",
+        "order": 11
+      },
+      {
+        "name": "Rossif Sutherland",
+        "character": "François Dontelle",
+        "order": 12
+      },
+      {
+        "name": "David La Haye",
+        "character": "Arnaut's Deputy",
+        "order": 13
+      },
+      {
+        "name": "Steve Kahan",
+        "character": "Baker",
+        "order": 14
+      },
+      {
+        "name": "Christian Tessier",
+        "character": "MRI Technician",
+        "order": 15
+      },
+      {
+        "name": "Marie-Josée Colburn",
+        "character": "Oliver's Wife",
+        "order": 16
+      },
+      {
+        "name": "Richard Zeman",
+        "character": "Oliver's Lieutenant",
+        "order": 17
+      },
+      {
+        "name": "Patrick Sabongui",
+        "character": "Jimmy Gomez",
+        "order": 18
+      },
+      {
+        "name": "Vlasta Vrana",
+        "character": "Monk",
+        "order": 19
+      }
+    ],
+    "detailsUpdated": "2026-12-12T04:19:33.010Z"
   }
 ]
