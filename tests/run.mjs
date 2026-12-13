@@ -32,6 +32,7 @@ import runResolve from './resolve.test.mjs';
 import runSearchIndex from './searchIndex.test.mjs';
 import runWatchOrder from './watchOrder.test.mjs';
 import runAdditions from './additions.test.mjs';
+import runPickOptions from './pickOptions.test.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD = resolve(ROOT, '.test-build');
@@ -51,6 +52,7 @@ execFileSync(
     'src/lib/ballot.ts',
     'src/lib/people.ts',
     'src/lib/titleSearch.ts',
+    'src/lib/pickOptions.ts',
     'src/lib/tmdbIndex.ts',
     'src/lib/github.ts',
     '--rootDir', 'src',
@@ -80,6 +82,7 @@ const browse = require(resolve(BUILD, 'components/Browse.js'));
 const ballot = require(resolve(BUILD, 'lib/ballot.js'));
 const people = require(resolve(BUILD, 'lib/people.js'));
 const titleSearch = require(resolve(BUILD, 'lib/titleSearch.js'));
+const pickOptions = require(resolve(BUILD, 'lib/pickOptions.js'));
 const tmdbIndex = require(resolve(BUILD, 'lib/tmdbIndex.js'));
 const github = require(resolve(BUILD, 'lib/github.js'));
 
@@ -101,6 +104,7 @@ runRefresh(await import(pathToFileURL(resolve(ROOT, 'scripts/refresh-catalog.mjs
 runSearchIndex(await import(pathToFileURL(resolve(ROOT, 'scripts/search-index.mjs')).href));
 runBrowseIndex(await import(pathToFileURL(resolve(ROOT, 'scripts/browse-index.mjs')).href));
 runTitleSearch(titleSearch, tmdbIndex);
+runPickOptions(pickOptions);
 runSw();
 await runResolve(
   await import(pathToFileURL(resolve(ROOT, 'scripts/refresh-catalog.mjs')).href),

@@ -605,7 +605,7 @@ fills them in.
 ```bash
 npm install
 npm run dev     # local development
-npm test        # 575 assertions over the rules, the rotation and the parsers
+npm test        # 596 assertions over the rules, the rotation and the parsers
 npm run build
 ```
 
