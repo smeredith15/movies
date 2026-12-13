@@ -289,54 +289,60 @@ export const median = (xs: number[]): number => {
 /* --------------------------------------------------------------- overall */
 
 export interface OverallShape {
-  /** Below 1, one strong axis carries further than a straight average. */
-  gamma: number;
-  /** How much a lopsided pair is trimmed relative to a balanced one. */
-  balance: number;
+  /**
+   * How much a peak counts for.
+   *
+   * 1 is a straight average of the two axes. Above it, the stronger axis
+   * carries further — at 2 a film that tops your library on one axis cannot
+   * fall below 71 however badly it does on the other.
+   */
+  peak: number;
 }
 
-export const DEFAULT_SHAPE: OverallShape = { gamma: 0.7, balance: 0.2 };
-
-/**
- * Monotonicity bound.
- *
- * The balance trim pulls against the axis it is reading, so too large a trim
- * would let raising a score lower the total. Keeping `balance` under
- * `gamma / (1 + gamma)` makes that impossible.
- */
-export const maxBalance = (gamma: number) => gamma / (1 + gamma);
-export const shapeIsMonotone = (shape: OverallShape) =>
-  shape.balance <= maxBalance(shape.gamma) + 1e-9;
+export const DEFAULT_SHAPE: OverallShape = { peak: 2 };
 
 /**
  * One number out of two axes.
  *
- * `u` and `v` are each axis as a position either side of the library's
- * middle, running −1 (worst in the library) to +1 (best). Their average `s`
- * decides the band, so the 50 contour is exactly the line where the two
- * cancel — top-right climbs towards 100, bottom-left falls towards 0.
+ * `u` and `v` are each axis as a position either side of the middle of your
+ * library, running −1 (worst you have rated) to +1 (best). The middle of the
+ * plot is therefore 50 on every setting of `peak`, which is the one anchor
+ * worth never moving.
  *
- * Two bends on top of that straight average:
+ * The two are combined with a **power mean** rather than an average, so the
+ * stronger axis counts for more — the same principle the aims already use,
+ * applied one level up. At `peak` 1 it is the plain average; above it the
+ * contours bow away from the corners, which is what stops a film that is the
+ * best of its kind on one axis from being dragged to the middle by the other.
  *
- *  - `gamma` below 1 makes the climb steep at first and flat later, so a film
- *    that is excellent at one thing and ordinary at the other still scores
- *    well — the top of the scale is simply out of its reach, because nothing
- *    reaches 100 without being above the middle on both.
- *  - `balance` trims a lopsided pair slightly against a balanced one of the
- *    same average, which is the pull towards the diagonal.
+ * Three consequences worth knowing, all of them deliberate:
+ *
+ *  - Nothing reaches 100 without being near the top on *both* axes, because
+ *    the mean of anything with a weak side is still short of 1.
+ *  - It is generous in the middle: a lopsided pair beats an even one of the
+ *    same average. That is what rewarding peaks means, and `peak` 1 turns it
+ *    off entirely.
+ *  - It is monotone for every `peak` at or above 1, with no cap and no
+ *    special case, so raising one of your own scores can never lower the
+ *    total.
  *
  * Returns 0–100.
  */
 export function overallFromAxes(u: number, v: number, shape: OverallShape = DEFAULT_SHAPE): number {
-  const clamp = (x: number) => Math.max(-1, Math.min(1, x));
-  const a = clamp(u);
-  const b = clamp(v);
-  const s = (a + b) / 2;
-  const d = (a - b) / 2;
-  const tilt = Math.sign(s) * Math.pow(Math.abs(s), shape.gamma);
-  const lean = 1 - shape.balance * Math.abs(d);
-  return 50 + 50 * tilt * lean;
+  const unit = (x: number) => Math.max(0, Math.min(1, (x + 1) / 2));
+  const x = unit(u);
+  const y = unit(v);
+  const p = Math.max(1, shape.peak);
+  const mean = p === 1 ? (x + y) / 2 : Math.pow((Math.pow(x, p) + Math.pow(y, p)) / 2, 1 / p);
+  return 100 * mean;
 }
+
+/** The lowest a film can score while topping your library on one axis. */
+export const floorForATopAxis = (shape: OverallShape = DEFAULT_SHAPE) =>
+  overallFromAxes(1, -1, shape);
+
+export const PEAK_MIN = 1;
+export const PEAK_MAX = 4;
 
 /** A percentile (0–100) as a position either side of the middle. */
 export const axisFromPercentile = (p: number) => (p - 50) / 50;

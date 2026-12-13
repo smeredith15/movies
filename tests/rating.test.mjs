@@ -70,56 +70,68 @@ export default function run(R) {
 
   const o = (a, e, shape) => R.overallFromAxes(R.axisFromPercentile(a), R.axisFromPercentile(e), shape);
 
-  suite('overall: the corners and the middle', () => {
+  suite('overall: the anchors hold whatever the shape', () => {
     check('best in the library on both is 100', to4(o(100, 100)), 100);
     check('worst on both is 0', to4(o(0, 0)), 0);
-    check('dead middle is 50', to4(o(50, 50)), 50);
-    check('the two axes cancelling is 50', to4(o(100, 0)), 50);
-    check('and cancelling the other way is also 50', to4(o(0, 100)), 50);
-    check('a quarter either side still cancels', to4(o(75, 25)), 50);
+    check('the middle of the plot is 50', to4(o(50, 50)), 50);
+    check('and stays 50 at every peak setting', [1, 1.5, 2, 3, 4].map((peak) => to4(o(50, 50, { peak }))).join(','), '50,50,50,50,50');
     check('the shape is symmetric between the axes', to4(o(90, 40)), to4(o(40, 90)));
   });
 
-  suite('overall: one strong axis carries, but only so far', () => {
-    check('best made, middling to sit through', to4(o(100, 50)), 77.7007);
-    check('which beats a straight average of the two', o(100, 50) > 75, true);
-    check('but loses to the same average spread evenly', o(75, 75) > o(100, 50), true);
-    check('and cannot reach the top', o(100, 50) < 100, true);
-    check('nothing below the middle on an axis reaches the top', o(100, 49) < 95, true);
-    check('above the middle on both can', to4(o(100, 100)), 100);
+  suite('overall: topping one axis puts a floor under a film', () => {
+    check('best made, worst to sit through', to4(o(100, 0)), 70.7107);
+    check('and the other way round', to4(o(0, 100)), 70.7107);
+    check('which is the stated floor', to4(R.floorForATopAxis()), 70.7107);
+    check('no film with a top axis falls below it', [0, 10, 25, 50, 75].every((e) => o(100, e) >= 70.7), true);
+    check('a plain average would have left it at the middle', to4(o(100, 0, { peak: 1 })), 50);
+  });
+
+  suite('overall: the weak axis moves it smoothly, never in jumps', () => {
+    check('artistry 25 with top enjoyment', to4(o(25, 100)), 72.8869);
+    check('artistry 30 with top enjoyment', to4(o(30, 100)), 73.8241);
+    check('five percentile points are worth under a point', o(30, 100) - o(25, 100) < 1, true);
+    let worst = 0;
+    for (let a = 0; a <= 100; a++) {
+      for (let e = 0; e < 100; e++) {
+        worst = Math.max(worst, Math.abs(o(a, e + 1) - o(a, e)), Math.abs(o(e + 1, a) - o(e, a)));
+      }
+    }
+    check('and nowhere on the plot is a point worth more than one', worst < 1, true);
+  });
+
+  suite('overall: the top of the scale needs both axes', () => {
+    check('excellent at one thing, middling at the other', to4(o(100, 50)), 79.0569);
+    check('which is short of the top', o(100, 50) < 90, true);
+    check('still short with the weak axis at the median', o(100, 51) < 90, true);
+    check('near the top on both gets there', o(99, 99) > 98, true);
+    check('nothing short of both does', [50, 70, 90, 95].every((e) => o(100, e) < 99), true);
   });
 
   suite('overall: raising a score never lowers the total', () => {
     let worst = 0;
     const N = 120;
-    for (let i = 0; i <= N; i++) {
-      for (let j = 0; j <= N; j++) {
-        const u = -1 + (2 * i) / N;
-        const v = -1 + (2 * j) / N;
-        const here = R.overallFromAxes(u, v);
-        if (i < N) worst = Math.min(worst, R.overallFromAxes(-1 + (2 * (i + 1)) / N, v) - here);
-        if (j < N) worst = Math.min(worst, R.overallFromAxes(u, -1 + (2 * (j + 1)) / N) - here);
+    for (const peak of [1, 2, 4]) {
+      for (let i = 0; i <= N; i++) {
+        for (let j = 0; j <= N; j++) {
+          const u = -1 + (2 * i) / N;
+          const v = -1 + (2 * j) / N;
+          const here = R.overallFromAxes(u, v, { peak });
+          if (i < N) worst = Math.min(worst, R.overallFromAxes(-1 + (2 * (i + 1)) / N, v, { peak }) - here);
+          if (j < N) worst = Math.min(worst, R.overallFromAxes(u, -1 + (2 * (j + 1)) / N, { peak }) - here);
+        }
       }
     }
-    check('over the whole square', worst >= -1e-12, true);
-    check('the default shape is inside the monotone bound', R.shapeIsMonotone(R.DEFAULT_SHAPE), true);
-    check('a balance trim that is too strong is not', R.shapeIsMonotone({ gamma: 0.7, balance: 0.9 }), false);
-    check('the bound for gamma 0.7', to4(R.maxBalance(0.7)), 0.4118);
+    check('over the whole square, at every setting', worst >= -1e-12, true);
+    check('a peak below 1 is clamped rather than allowed', to4(o(100, 50, { peak: 0.2 })), to4(o(100, 50, { peak: 1 })));
   });
 
-  suite('overall: the shape can be tuned', () => {
-    check('gamma 1 with no trim is the plain average', to4(o(100, 50, { gamma: 1, balance: 0 })), 75);
-    check('a lower gamma lifts the lopsided film', o(100, 50, { gamma: 0.5, balance: 0.2 }) > o(100, 50), true);
-    check('more trim pushes it back down', o(100, 50, { gamma: 0.7, balance: 0.4 }) < o(100, 50), true);
-    check('no trim leaves balanced and lopsided level', to4(o(100, 50, { gamma: 0.7, balance: 0 })), to4(o(75, 75, { gamma: 0.7, balance: 0 })));
+  suite('overall: the one knob does what it says', () => {
+    check('at 1 it is the plain average', to4(o(100, 50, { peak: 1 })), 75);
+    check('at 1 the two axes cancel exactly', to4(o(75, 25, { peak: 1 })), 50);
+    check('turning it up lifts the lopsided film', o(100, 50, { peak: 3 }) > o(100, 50, { peak: 2 }), true);
+    check('and raises the floor under a top axis', R.floorForATopAxis({ peak: 3 }) > R.floorForATopAxis({ peak: 2 }), true);
+    check('an even pair is untouched by it', to4(o(75, 75, { peak: 4 })), 75);
     check('scores outside the library range are clamped, not extrapolated', to4(R.overallFromAxes(4, 4)), 100);
-  });
-
-  suite('overall: no cliff where one axis barely moves', () => {
-    const step = (a, e) => Math.abs(o(a, e + 1) - o(a, e));
-    check('a point either side of the middle moves it under 2.5', step(50, 50) < 2.5, true);
-    check('an excellent film is steadier still', step(100, 50) < 0.6, true);
-    check('as is one near the top', step(100, 90) < 0.6, true);
   });
 
   // ---- scales -------------------------------------------------------------
@@ -220,14 +232,18 @@ export function runPlotHelpers(R) {
   const to4 = (x) => Number(x.toFixed(4));
 
   suite('plot: the band lines are solved, not sketched', () => {
-    check('the 50 band passes through the middle', to4(R.solveU(50, 0)), 0);
-    check('and through the cancelling corner', to4(R.solveU(50, -1)), 1);
+    check('the 50 band passes through the middle of the plot', to4(R.solveU(50, 0)), 0);
+    check('a solved point really is on the band', to4(R.overallFromAxes(R.solveU(80, 0.3), 0.3)), 80);
+    check('and so is another', to4(R.overallFromAxes(R.solveU(35, -0.6), -0.6)), 35);
     check('a film at the very top needs both axes', to4(R.solveU(100, 1)), 1);
     check('no film reaches 100 from below the middle', R.solveU(100, -0.2), null);
     check('nor falls to 0 from above it', R.solveU(0, 0.2), null);
-    check('a solved point really is on the band', to4(R.overallFromAxes(R.solveU(80, 0.3), 0.3)), 80);
-    check('and so is another', to4(R.overallFromAxes(R.solveU(35, -0.6), -0.6)), 35);
-    check('the 50 band is the anti-diagonal', R.contour(50).every((p) => Math.abs(p.u + p.v) < 1e-9), true);
+    check(
+      'the 50 band stops once enjoyment alone puts a film past it',
+      R.solveU(50, 0.5),
+      null
+    );
+    check('it bends away from the corner rather than running straight', to4(R.solveU(50, -1)), 0.4142);
     check('a band line runs left to right', R.contour(80).every((p, i, a) => i === 0 || p.v > a[i - 1].v), true);
   });
 

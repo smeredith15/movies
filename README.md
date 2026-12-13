@@ -434,29 +434,48 @@ films a week has passed on.
 One number out of two axes, as 0–100, 0–10 or half-stars.
 
 Each axis is read as a position either side of the middle of your library,
-running −1 (worst you have rated) to +1 (best). Their **average** sets the band,
-which puts the 50 line exactly where the two axes cancel: best-made film you own
-and least enjoyable is a 50, and so is the reverse.
+running −1 (worst you have rated) to +1 (best). **The middle of the plot is 50**
+— that anchor holds on every setting and is the one thing never allowed to
+move.
 
-Two bends on top of that straight average, both adjustable under **how the
-overall score is shaped**:
+The two are combined with a **power mean** rather than an average, so the
+stronger axis counts for more. That is the same principle the aims already use
+one level down, and it is what stops a film that is the best of its kind on one
+axis from being dragged back to the middle by the other:
 
-- **Peak** (γ, default 0.7) makes the climb steep at first and flat later, so a
-  film that is excellent at one thing and ordinary at the other still scores
-  well — the top of the scale is simply out of reach, because nothing reaches
-  100 without being above the middle on *both* axes.
-- **Balance** (β, default 0.2) trims a lopsided pair slightly against an even
-  one of the same average.
+| Artistry | Enjoyment | Overall |
+|---|---|---|
+| 100 | 100 | **100** |
+| 100 | 90 | 95 |
+| 100 | 50 | 79 |
+| 30 | 100 | 74 |
+| 25 | 100 | 73 |
+| 100 | 0 | **71** |
+| 75 | 75 | 75 |
+| 50 | 50 | **50** |
+| 25 | 25 | 25 |
+| 0 | 0 | **0** |
 
-Balance is capped at `γ / (1 + γ)`. Past that the trim pulls harder than the
-axis it is reading, and raising one of your own scores could lower the total,
-which is never what a rating should do. A test sweeps the whole square to prove
-it never does.
+**Peak** is the single knob, default 2, adjustable under *how the overall score
+is shaped*. At 1 it is the plain average, where the two axes cancel out exactly
+and a film can top one axis and still land at 50. Above 1 the contours bow away
+from the corners, and topping your library on one axis puts a hard floor under
+the film — **71 at the default setting**, whatever it does on the other.
 
-Where the sensitivity actually is: not at the extremes but at the **centre**.
-A film sitting on the 50 line moves about two points per percentile; one out at
-the edge moves half a point. That is the honest shape of the thing — a film
-balanced exactly on the dividing line really is a coin flip.
+Three consequences, all deliberate:
+
+- **Nothing reaches the top without being near the top on both axes**, on any
+  setting, because a mean with a weak side is still short of the maximum.
+- **It is generous in the middle**: a lopsided pair beats an even one of the
+  same average. That is what rewarding peaks means. Peak 1 turns it off.
+- **It is monotone at every setting**, with no cap and no special case, so
+  raising one of your own scores can never lower the total. A test sweeps the
+  whole square at three settings to prove it.
+
+There is no cliff anywhere: the steepest the score moves is **under one point
+per percentile**, at the edge of the plot, and half a point at the centre. A
+film at artistry 25 / enjoyment 100 scores 72.9, and at artistry 30 it scores
+73.8.
 
 Under ten rated films there is nothing to rank against, so the score is read
 straight off the 1–10 scale and the tab says so.
@@ -475,7 +494,9 @@ Artistry across, enjoyment up, one mark per rating, with the four quadrants
 labelled. **Ranked** plots percentiles, **Raw** plots the 1–10 scores against the
 library median. The dashed lines are the real overall-score contours, solved
 rather than sketched, and they are hidden in the view the score was not computed
-in rather than drawn as decoration.
+in rather than drawn as decoration. They bow away from the corners rather than
+running straight, which is the peak weighting made visible — and the 50 line
+simply stops once one axis alone is enough to carry a film past it.
 
 Three genres carry a colour and no more. A scatter puts every colour beside
 every other, and past three the hues stop being reliably distinguishable — for a
@@ -712,7 +733,7 @@ fills them in.
 ```bash
 npm install
 npm run dev     # local development
-npm test        # 714 assertions over the rules, the rotation and the parsers
+npm test        # 716 assertions over the rules, the rotation and the parsers
 npm run build
 ```
 

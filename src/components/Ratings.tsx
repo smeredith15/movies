@@ -13,7 +13,9 @@ import {
   deriveAll,
   driftCheck,
   formatScore,
-  maxBalance,
+  PEAK_MAX,
+  PEAK_MIN,
+  floorForATopAxis,
   stars,
   type FilmRating,
   type OverallShape,
@@ -317,53 +319,32 @@ export function Ratings({
         {showShape && (
           <div style={{ marginTop: 10 }}>
             <p className="small muted">
-              The overall score reads the two axes against the middle of your library. Their average sets the
-              band, so the 50 line is exactly where the two cancel out. <strong>Peak</strong> decides how far
-              one excellent axis can carry a film on its own; <strong>balance</strong> decides how much a
-              lopsided pair gives up to an even one. Nothing reaches the top without being above the middle on
-              both.
+              The overall score reads each axis as a position either side of the middle of your library. The
+              middle of the plot is 50 whatever this is set to. Above 1 the stronger axis counts for more, so
+              a film that is the best of its kind on one axis is not dragged back to the middle by the other
+              — the same principle the aims already use, one level up.
             </p>
             <label className="slider">
               <span className="slider-head">
-                <span className="slider-label">Peak — how far one strong axis carries</span>
-                <output>{shape.gamma.toFixed(2)}</output>
+                <span className="slider-label">Peak — how much the stronger axis counts</span>
+                <output>{shape.peak.toFixed(1)}</output>
               </span>
               <input
                 type="range"
-                min={0.4}
-                max={1}
-                step={0.05}
-                value={shape.gamma}
+                min={PEAK_MIN}
+                max={PEAK_MAX}
+                step={0.1}
+                value={shape.peak}
                 disabled={!canEdit}
-                onChange={(e) => {
-                  const gamma = Number(e.target.value);
-                  onSaveConfig({
-                    ...config,
-                    ratingShape: { gamma, balance: Math.min(shape.balance, maxBalance(gamma)) },
-                  });
-                }}
-              />
-            </label>
-            <label className="slider">
-              <span className="slider-head">
-                <span className="slider-label">Balance — what a lopsided pair gives up</span>
-                <output>{shape.balance.toFixed(2)}</output>
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={Number(maxBalance(shape.gamma).toFixed(2))}
-                step={0.02}
-                value={shape.balance}
-                disabled={!canEdit}
-                onChange={(e) =>
-                  onSaveConfig({ ...config, ratingShape: { ...shape, balance: Number(e.target.value) } })
-                }
+                onChange={(e) => onSaveConfig({ ...config, ratingShape: { peak: Number(e.target.value) } })}
               />
             </label>
             <p className="small muted" style={{ marginBottom: 0 }}>
-              Balance is capped at {maxBalance(shape.gamma).toFixed(2)} for this peak setting. Past that,
-              raising one of your scores could lower the total, which is never what a rating should do.
+              At {shape.peak.toFixed(1)}, topping your library on one axis puts a floor of{' '}
+              <strong>{formatScore(floorForATopAxis(shape), scale)}</strong> under a film however badly it
+              does on the other. At 1 there is no floor at all — that setting is the plain average, where the
+              two axes cancel out exactly. Nothing reaches the top of the scale without being near the top on
+              both, on any setting.
             </p>
           </div>
         )}

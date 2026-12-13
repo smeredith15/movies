@@ -148,7 +148,7 @@ export interface Config {
   /** Film years whose ballot pool has been frozen at the ceremony. */
   frozenYears: number[];
   /** How the two rating axes are folded into one overall score. */
-  ratingShape?: { gamma: number; balance: number };
+  ratingShape?: { peak: number };
 }
 
 /** A history row that has been filled in but not yet committed. */
