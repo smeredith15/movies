@@ -29,6 +29,12 @@ export interface Watch {
    */
   onBallot?: boolean;
   /**
+   * Who was in the room. Absent means both of us. A film one of us watched
+   * alone takes no turn and never reaches the ballot, but it is still part of
+   * the history and can still be rated.
+   */
+  watchedBy?: 'both' | Person;
+  /**
    * Position within its own day, set only on a day someone has put in order by
    * hand. Unset, the id decides, which is the order it was logged in.
    */
@@ -141,6 +147,8 @@ export interface Config {
   oscarDates: Record<string, string>;
   /** Film years whose ballot pool has been frozen at the ceremony. */
   frozenYears: number[];
+  /** How the two rating axes are folded into one overall score. */
+  ratingShape?: { gamma: number; balance: number };
 }
 
 /** A history row that has been filled in but not yet committed. */

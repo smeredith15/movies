@@ -25,8 +25,11 @@ import { Settings } from './components/Settings';
 import { Ballot } from './components/Ballot';
 import { saveBallot, type Ballot as BallotData } from './lib/ballot';
 import { saveAddition, type CatalogAddition } from './lib/additions';
+import { Ratings } from './components/Ratings';
+import { deleteRating, saveRating } from './lib/ratings';
+import type { FilmRating } from './lib/rating';
 
-type Tab = 'tracker' | 'browse' | 'backfill' | 'history' | 'ballot' | 'settings';
+type Tab = 'tracker' | 'browse' | 'backfill' | 'history' | 'ballot' | 'ratings' | 'settings';
 
 const BALLOT_YEARS = [2026, 2025, 2024];
 
@@ -245,6 +248,18 @@ export default function App() {
       await saveConfig(c, 'Update rotation settings');
     });
 
+  const storeRating = (r: FilmRating) =>
+    mutate(async () => {
+      if (!whoami) throw new Error('Say who you are under Settings before rating a film.');
+      await saveRating(whoami, r, `Rate ${r.title}`);
+    });
+
+  const removeRating = (r: FilmRating) =>
+    mutate(async () => {
+      if (!whoami) throw new Error('Say who you are under Settings before rating a film.');
+      await deleteRating(whoami, r.id, `Remove the rating for ${r.title}`);
+    });
+
   if (!snap && !error) {
     return (
       <div className="wrap">
@@ -276,6 +291,7 @@ export default function App() {
             ['backfill', 'Backfill'],
             ['history', 'History'],
             ['ballot', 'Ballot'],
+            ['ratings', 'Ratings'],
             ['settings', 'Settings'],
           ] as [Tab, string][]
         ).map(([id, label]) => (
@@ -369,6 +385,19 @@ export default function App() {
           busy={busy}
           onSave={storeBallot}
           onMutate={mutate}
+        />
+      )}
+
+      {tab === 'ratings' && snap && (
+        <Ratings
+          whoami={whoami}
+          config={config}
+          watches={snap.watches}
+          canEdit={canEdit}
+          busy={busy}
+          onSaveRating={storeRating}
+          onDeleteRating={removeRating}
+          onSaveConfig={updateConfig}
         />
       )}
 

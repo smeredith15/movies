@@ -390,6 +390,113 @@ record being fixed, not a rule being broken, so it wins over everything else.
 A ballot-year override on the Browse tab moves a film between years, and the
 pool follows it.
 
+## Rating what you watched
+
+Two axes, scored apart. **Artistry** is how well the film is made; **enjoyment**
+is what it did for you. Keeping them apart is the point — a film can be admired
+and not enjoyed, and the system is built so it can be both on the record rather
+than averaging the disagreement away.
+
+Everything is scored 1–10 on a slider, half a point at a time. Ratings live in
+`data/ratings/me.json` and `data/ratings/her.json`, one file each: the scores
+rank against *your own* library, so mixing the two shelves would rank each of
+you against the other's taste.
+
+### Artistry
+
+Six craft components — writing, direction, performances, visuals, editing and
+sound, ambition — weighted by what kind of film it is. A quiet character study
+is not marked down for having no spectacle, and a slapstick comedy is not asked
+for emotional depth. Picking a template loads its weights; **Adjust the weights
+for this film** moves them for that film alone, because the weights are
+snapshotted onto the rating. Editing a template never reaches back and changes
+a score you already gave.
+
+### Enjoyment
+
+Absorption (25%), payoff (50%) and staying power (25%).
+
+Payoff is the interesting one. You declare what the film was *going for* before
+you score it, so the weights cannot be bent to justify a number you already have
+in mind. Declared aims always count, successes and failures alike. An aim the
+film earned without promising is a **bonus**, and a bonus only counts if it
+raises the payoff — a film is never punished for a strength nobody asked of it.
+
+The aims are combined with a Lehmer mean rather than an average, so a film's
+peaks carry further than its flops without erasing them.
+
+Staying power cannot be scored on the night. Until it is, enjoyment is
+renormalised over the other two and flagged **provisional**; the tab lists the
+films a week has passed on.
+
+### The overall score
+
+One number out of two axes, as 0–100, 0–10 or half-stars.
+
+Each axis is read as a position either side of the middle of your library,
+running −1 (worst you have rated) to +1 (best). Their **average** sets the band,
+which puts the 50 line exactly where the two axes cancel: best-made film you own
+and least enjoyable is a 50, and so is the reverse.
+
+Two bends on top of that straight average, both adjustable under **how the
+overall score is shaped**:
+
+- **Peak** (γ, default 0.7) makes the climb steep at first and flat later, so a
+  film that is excellent at one thing and ordinary at the other still scores
+  well — the top of the scale is simply out of reach, because nothing reaches
+  100 without being above the middle on *both* axes.
+- **Balance** (β, default 0.2) trims a lopsided pair slightly against an even
+  one of the same average.
+
+Balance is capped at `γ / (1 + γ)`. Past that the trim pulls harder than the
+axis it is reading, and raising one of your own scores could lower the total,
+which is never what a rating should do. A test sweeps the whole square to prove
+it never does.
+
+Where the sensitivity actually is: not at the extremes but at the **centre**.
+A film sitting on the 50 line moves about two points per percentile; one out at
+the edge moves half a point. That is the honest shape of the thing — a film
+balanced exactly on the dividing line really is a coin flip.
+
+Under ten rated films there is nothing to rank against, so the score is read
+straight off the 1–10 scale and the tab says so.
+
+### Overriding a number
+
+Any of the three — artistry, enjoyment, overall — can be overwritten. The
+calculation is kept and shown beside it, because an override is a second opinion
+and not an erasure. An overridden **axis** is what ranks, since that is your
+considered answer for that axis; an overridden **overall** changes nothing for
+anybody else.
+
+### The plot
+
+Artistry across, enjoyment up, one mark per rating, with the four quadrants
+labelled. **Ranked** plots percentiles, **Raw** plots the 1–10 scores against the
+library median. The dashed lines are the real overall-score contours, solved
+rather than sketched, and they are hidden in the view the score was not computed
+in rather than drawn as decoration.
+
+Three genres carry a colour and no more. A scatter puts every colour beside
+every other, and past three the hues stop being reliably distinguishable — for a
+colourblind reader first and then for everyone. The rest share a neutral, told
+apart by shape: a square for a genre outside the top three, a faded circle for a
+rating made from memory. A hollow mark is provisional.
+
+### Scoring from memory
+
+A rating can be marked **scored from memory** — the old log, written down long
+after the fact. Those are held at arm's length: faded on the plot, their genre
+not colour-coded, and listed as worth revisiting.
+
+## Watching something alone
+
+A viewing records who was in the room. Absent means both of you, which is what a
+movie night is. **Scotty alone** or **Shelby alone** makes it solo, and a solo
+viewing is not a pick: it takes nobody's turn and never reaches the ballot,
+whatever else is set on it. It is still part of the history, and it can still be
+rated — the ratings are yours, not the household's.
+
 ## Rebuilding the catalog
 
 On demand, never on a schedule:
@@ -605,7 +712,7 @@ fills them in.
 ```bash
 npm install
 npm run dev     # local development
-npm test        # 596 assertions over the rules, the rotation and the parsers
+npm test        # 714 assertions over the rules, the rotation and the parsers
 npm run build
 ```
 
@@ -673,9 +780,6 @@ the dates in. They are marked `confidence: medium` for that reason.
 
 ## Not built yet
 
-- **The ballot UI.** Storage, eligibility, the catalog and the categories are
-  all in place; the voting interface is not. See `src/components/Ballot.tsx`.
-  See **The award categories** above for the agreed shape.
 - **The rewatch day.** The point totals are meant to drive a rewatch day, which
   nothing builds yet. Once the ballot exists, this is the natural next piece:
   tally both ballots, apply the per-category weights, and produce the lineup.

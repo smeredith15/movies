@@ -162,4 +162,19 @@ export default function run(turns) {
     const oneEach = { ...config, picksPerTurn: 1, rotationStart: 'her' };
     check('one pick each, starting with her', computeTurnState([], [], oneEach).queue.slice(0, 4).join(','), 'her,me,her,me');
   });
+
+  suite('turns: a film watched alone takes nobody\'s turn', () => {
+    const shared = { id: 'w1', date: '2026-01-02', title: 'A', movieId: null, venue: 'home', picker: 'me', consumesTurn: true };
+    const alone = { ...shared, id: 'w2', date: '2026-01-03', title: 'B', watchedBy: 'me' };
+
+    check('one shared pick moves the rotation on', computeTurnState([shared], [], config).used.me, 1);
+    check('a solo viewing alongside it does not', computeTurnState([shared, alone], [], config).used.me, 1);
+    check('so whose turn it is does not change', computeTurnState([shared, alone], [], config).upNext, computeTurnState([shared], [], config).upNext);
+    check('and it is not in the replay', computeTurnState([shared, alone], [], config).events.length, 1);
+    check(
+      'even when it is marked as using one',
+      computeTurnState([{ ...alone, consumesTurn: true }], [], config).used.me,
+      0
+    );
+  });
 }
