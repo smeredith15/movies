@@ -17,6 +17,8 @@ import {
   type PoolMovie,
 } from '../lib/ballot';
 import { loadCatalog } from '../lib/store';
+import { exactMatch, type PickOption } from '../lib/pickOptions';
+import { Picker } from './Picker';
 import { clearDraft, loadDraft, saveDraft } from '../lib/draft';
 
 const MENTION_SLOTS = 4;
@@ -25,6 +27,8 @@ interface CastOption {
   name: string;
   character?: string;
   movie: string;
+  /** So picking a performance can name its film too. */
+  movieId: string;
 }
 
 /**
@@ -124,7 +128,7 @@ export function Ballot({
     for (const movie of full) {
       if (!ids.has(movie.id)) continue;
       for (const c of movie.cast ?? []) {
-        out.push({ name: c.name, character: c.character, movie: movie.title });
+        out.push({ name: c.name, character: c.character, movie: movie.title, movieId: movie.id });
       }
     }
     setCast(out);
@@ -292,8 +296,37 @@ function CategoryPanel({
     onChange({ mentions: next });
   };
 
-  const listId = `pool-${category.id}`;
-  const castListId = `cast-${category.id}`;
+  const movieOptions = useMemo<PickOption[]>(
+    () =>
+      pool.map((m) => ({
+        key: m.id,
+        label: m.title,
+        meta: m.computedYear ? String(m.computedYear) : undefined,
+        // A film corrected from a bad scrape still answers to the name we
+        // first knew it by.
+        alias: m.titleWas ?? undefined,
+      })),
+    [pool]
+  );
+
+  const castOptions = useMemo<PickOption[]>(() => {
+    if (!needsCast || !cast) return [];
+    const seen = new Set<string>();
+    const out: PickOption[] = [];
+    cast.forEach((c, i) => {
+      const label = (type === 'person' ? c.name : (c.character ?? c.name)) ?? '';
+      if (!label.trim()) return;
+      const meta = type === 'person' && c.character ? `${c.movie} — ${c.character}` : c.movie;
+      const key = `${label}|${meta}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      // The key is the position in `cast`, which is how a pick finds its film.
+      out.push({ key: String(i), label, meta });
+    });
+    return out.sort((a, b) => a.label.localeCompare(b.label));
+  }, [cast, needsCast, type]);
+
+  const castFor = (key: string) => cast?.[Number(key)] ?? null;
 
   return (
     <div className="panel category">
@@ -311,25 +344,6 @@ function CategoryPanel({
 
       {open && (
         <div className="cat-body">
-          {/* One list per category, shared by its five slots — a datalist per
-              slot would repeat the whole pool five times over, with a
-              duplicated id each time. */}
-          <datalist id={listId}>
-            {pool.map((m) => (
-              <option key={m.id} value={m.title} />
-            ))}
-          </datalist>
-          {needsCast && (
-            <datalist id={castListId}>
-              {(cast ?? []).slice(0, 2000).map((c, i) => (
-                <option
-                  key={i}
-                  value={type === 'person' ? c.name : (c.character ?? c.name)}
-                  label={`${c.movie}${type === 'person' && c.character ? ` — ${c.character}` : ''}`}
-                />
-              ))}
-            </datalist>
-          )}
           {category.custom && canEdit && (
             <div className="row">
               <input
@@ -367,10 +381,10 @@ function CategoryPanel({
           <EntrySlot
             type={type}
             textLabel={category.textLabel}
-            pool={pool}
-            cast={cast}
-            listId={listId}
-            castListId={castListId}
+            movieOptions={movieOptions}
+            castOptions={castOptions}
+            castFor={castFor}
+            castLoading={needsCast && cast === null}
             value={value.winner ?? {}}
             onChange={(entry) => onChange({ winner: entry })}
             canEdit={canEdit}
@@ -387,10 +401,10 @@ function CategoryPanel({
               key={i}
               type={type}
               textLabel={category.textLabel}
-              pool={pool}
-              cast={cast}
-              listId={listId}
-              castListId={castListId}
+              movieOptions={movieOptions}
+              castOptions={castOptions}
+              castFor={castFor}
+              castLoading={needsCast && cast === null}
               value={mentions[i] ?? {}}
               onChange={(entry) => setMention(i, entry)}
               canEdit={canEdit}
@@ -413,20 +427,20 @@ const TYPE_LABELS: Record<string, string> = {
 function EntrySlot({
   type,
   textLabel,
-  pool,
-  cast,
-  listId,
-  castListId,
+  movieOptions,
+  castOptions,
+  castFor,
+  castLoading,
   value,
   onChange,
   canEdit,
 }: {
   type: string;
   textLabel?: string;
-  pool: CatalogMovie[] | PoolMovie[];
-  cast: CastOption[] | null;
-  listId: string;
-  castListId: string;
+  movieOptions: PickOption[];
+  castOptions: PickOption[];
+  castFor: (key: string) => CastOption | null;
+  castLoading: boolean;
   value: Entry;
   onChange: (entry: Entry) => void;
   canEdit: boolean;
@@ -446,15 +460,16 @@ function EntrySlot({
   }
 
   const movieField = (
-    <input
-      className="slot"
-      list={listId}
-        value={value.writeIn ?? titleOf(pool, value.movieId) ?? ''}
-        onChange={(e) => {
-          const match = pool.find((m) => m.title === e.target.value);
-          // Anything not in the pool is kept as a write-in rather than lost.
-          set(match ? { movieId: match.id, writeIn: undefined } : { movieId: null, writeIn: e.target.value });
-        }}
+    <Picker
+      options={movieOptions}
+      value={value.writeIn ?? labelFor(movieOptions, value.movieId) ?? ''}
+      onPick={(o) => set({ movieId: o.key, writeIn: undefined })}
+      onType={(text) => {
+        // Typing a title in full links it just as picking it would; anything
+        // else is kept as a write-in rather than lost.
+        const hit = exactMatch(movieOptions, text);
+        set(hit ? { movieId: hit.key, writeIn: undefined } : { movieId: null, writeIn: text });
+      }}
       placeholder="Pick a movie, or write one in"
       disabled={!canEdit}
     />
@@ -480,12 +495,23 @@ function EntrySlot({
   // person or character
   return (
     <div className="slot-row">
-      <input
-        className="slot"
-        list={castListId}
+      <Picker
+        options={castOptions}
         value={value.person ?? ''}
-        onChange={(e) => set({ person: e.target.value })}
-        placeholder={cast === null ? 'Loading cast…' : type === 'person' ? 'Actor or actress' : 'Character'}
+        onType={(text) => set({ person: text })}
+        onPick={(o) => {
+          // A performance belongs to a film, so naming one names the other —
+          // unless a film has already been chosen deliberately.
+          const film = castFor(o.key);
+          const known =
+            film && !value.movieId && !value.writeIn
+              ? movieOptions.find((m) => m.key === film.movieId)
+              : null;
+          set(known ? { person: o.label, movieId: known.key, writeIn: undefined } : { person: o.label });
+        }}
+        placeholder={
+          castLoading ? 'Loading cast…' : type === 'person' ? 'Actor or actress' : 'Character'
+        }
         disabled={!canEdit}
       />
       {movieField}
@@ -493,9 +519,9 @@ function EntrySlot({
   );
 }
 
-function titleOf(pool: CatalogMovie[] | PoolMovie[], movieId?: string | null) {
-  if (!movieId) return null;
-  return pool.find((m) => m.id === movieId)?.title ?? null;
+function labelFor(options: PickOption[], key?: string | null) {
+  if (!key) return null;
+  return options.find((o) => o.key === key)?.label ?? null;
 }
 
 /**
