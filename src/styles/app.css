@@ -408,6 +408,9 @@ button.r-row {
 .r-title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; overflow: hidden; }
 .r-axes { flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .r-overall { flex-shrink: 0; font-variant-numeric: tabular-nums; min-width: 54px; text-align: right; font-weight: 600; }
+svg.stars { width: 72px; height: 14px; display: block; }
+.star-empty { fill: var(--muted); opacity: 0.32; }
+.star-full { fill: var(--text); }
 
 @media (max-width: 680px) {
   .r-axes { display: none; }

@@ -386,13 +386,17 @@ export function formatScore(score100: number, scale: ScaleId): string {
   return v.toFixed(1).replace(/\.0$/, '');
 }
 
-/** Five characters, half a star at a time. */
-export function stars(score100: number): string {
-  const halves = Math.round(score100 / 10);
-  return Array.from({ length: 5 }, (_, i) => {
-    const filled = halves - i * 2;
-    return filled >= 2 ? '★' : filled === 1 ? '⯨' : '☆';
-  }).join('');
+/**
+ * How full each of the five stars is: 0, a half, or 1.
+ *
+ * Returned as numbers rather than characters because there is no half-star
+ * glyph a font can be relied on to have — the obvious codepoints are in
+ * blocks most systems do not ship, and a missing one renders as a blank box.
+ * The UI draws the shapes instead.
+ */
+export function starFills(score100: number): number[] {
+  const halves = Math.max(0, Math.min(10, Math.round(score100 / 10)));
+  return Array.from({ length: 5 }, (_, i) => Math.max(0, Math.min(2, halves - i * 2)) / 2);
 }
 
 /* ---------------------------------------------------------------- derived */
