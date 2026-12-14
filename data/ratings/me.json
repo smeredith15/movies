@@ -22,7 +22,7 @@
       "editingSound": 8.5,
       "ambition": 7.5
     },
-    "absorption": 8.5,
+    "absorption": 9,
     "declaredAims": [
       {
         "aim": "ideas",
@@ -40,7 +40,7 @@
       },
       {
         "aim": "atmosphere",
-        "score": 8
+        "score": 8.5
       }
     ],
     "stayingPower": 9,
