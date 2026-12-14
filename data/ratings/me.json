@@ -262,6 +262,7 @@
     ],
     "stayingPower": 4,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
