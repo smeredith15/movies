@@ -45,6 +45,148 @@ export const CRAFT_HINTS: Record<CraftKey, string> = {
   ambition: 'Originality and difficulty of the attempt',
 };
 
+
+/**
+ * What each stretch of the 1-10 craft scale means.
+ *
+ * The point of naming them is that "was the editing a 7 or an 8" is a
+ * question you cannot answer until your eye is trained, while "which of these
+ * five sentences is true" is one you can answer from the first film. The
+ * middle rung is the load-bearing one: not noticing a craft is not a failure
+ * to rate it. Invisible work is competent work, and it belongs at the middle
+ * of the scale rather than nowhere on it.
+ */
+export interface Anchor {
+  /** The lowest score on this rung. */
+  at: number;
+  label: string;
+  hint: string;
+}
+
+export const CRAFT_ANCHORS: Anchor[] = [
+  { at: 1, label: 'Broke it', hint: 'Pulled me out of the film; actively wrong' },
+  { at: 3, label: 'Weak', hint: 'I noticed it, and it was not working' },
+  { at: 5, label: 'Invisible', hint: 'Did not notice anything; nothing went wrong' },
+  { at: 7, label: 'Noticed, and good', hint: 'Caught my attention doing something right' },
+  { at: 9, label: 'The reason to watch', hint: 'Among the best of this I have seen' },
+];
+
+/** The rung a score sits on. */
+export function anchorFor(score: number): Anchor {
+  let found = CRAFT_ANCHORS[0];
+  for (const a of CRAFT_ANCHORS) if (score >= a.at) found = a;
+  return found;
+}
+
+/* -------------------------------------------------------------- sub-items */
+
+/** A thing to look for inside one craft. Unmarked means not in play. */
+export interface SubItem {
+  key: string;
+  label: string;
+  hint: string;
+}
+
+/** Strength, weakness, or no opinion. */
+export type CraftMark = 1 | -1;
+
+export type CraftMarks = Partial<Record<CraftKey, Record<string, CraftMark>>>;
+
+/**
+ * What to look for inside each craft.
+ *
+ * These exist as much to teach the eye as to move the number: a category you
+ * cannot yet read gets items concrete enough to watch for next time. They are
+ * deliberately unequal in number, because perception of the six is unequal,
+ * and the maths below is built so that a six-item craft cannot swing harder
+ * than a three-item one.
+ */
+export const SUB_ITEMS: Record<CraftKey, SubItem[]> = {
+  writing: [
+    { key: 'premise', label: 'Premise', hint: 'The idea itself, before anything is done with it' },
+    { key: 'dialogue', label: 'Dialogue', hint: 'Do people talk like people, or like a screenplay' },
+    { key: 'structure', label: 'Structure', hint: 'Where it starts, what it withholds, when it turns' },
+    { key: 'characters', label: 'Character work', hint: 'Do they want something, and are they changed by it' },
+    { key: 'ending', label: 'Ending', hint: 'Earned, or merely arrived at' },
+    { key: 'line', label: 'A line that stuck', hint: 'Something you could still quote' },
+  ],
+  direction: [
+    { key: 'staging', label: 'Staging', hint: 'Where people are put in the room, and what that says' },
+    { key: 'camera', label: 'Camera', hint: 'Where it sits, when it moves, and whether there was a reason' },
+    { key: 'tone', label: 'Tone', hint: 'Does the mood hold, or wobble between scenes' },
+    { key: 'pacing', label: 'Pacing', hint: 'Scenes that land and leave, or run on past their point' },
+    { key: 'shot', label: 'A shot that stuck', hint: 'An image still in your head' },
+  ],
+  performances: [
+    { key: 'lead', label: 'Lead', hint: 'Carrying it, or being carried by it' },
+    { key: 'supporting', label: 'Supporting', hint: 'Small parts that still landed' },
+    { key: 'chemistry', label: 'Chemistry', hint: 'Do they seem to be in the same scene' },
+    { key: 'casting', label: 'Casting', hint: 'Right faces in the right parts' },
+  ],
+  visuals: [
+    { key: 'photography', label: 'Photography', hint: 'Composition and the quality of the light' },
+    { key: 'design', label: 'Production design', hint: 'The world, and whether it felt lived in' },
+    { key: 'costume', label: 'Costume & make-up', hint: 'Telling you who someone is without a line' },
+    { key: 'effects', label: 'Effects', hint: 'Practical or digital, and whether they held' },
+    { key: 'palette', label: 'Colour', hint: 'A deliberate palette, or whatever the camera saw' },
+  ],
+  editingSound: [
+    { key: 'rhythm', label: 'Cutting rhythm', hint: 'Does the cutting have a pulse, or just change shot' },
+    { key: 'clarity', label: 'Clarity', hint: 'Could you always tell where you were and what was happening' },
+    { key: 'sound', label: 'Sound design', hint: 'The world you hear, under the dialogue' },
+    { key: 'score', label: 'Score', hint: 'Carrying the scene, or telling you how to feel' },
+  ],
+  ambition: [
+    { key: 'originality', label: 'Originality', hint: 'Have you seen this before' },
+    { key: 'risk', label: 'Risk', hint: 'Something here could have failed badly' },
+    { key: 'earned', label: 'Earned it', hint: 'The reach paid off, rather than just showing' },
+  ],
+};
+
+/**
+ * How far the marks move a craft score, at most.
+ *
+ * Two points is one rung of the anchors above, so a craft you marked all the
+ * way up can climb from invisible to noticed-and-good, and no further. The
+ * base score stays the statement; the marks are the evidence for it.
+ */
+export const MARK_SPAN = 2;
+
+/**
+ * The adjustment the marks make: the mean of them, shrunk toward no opinion.
+ *
+ * Dividing by one more than the number of marks is what makes more evidence
+ * count for more — a single strength moves half as far as four of them — while
+ * keeping the swing bounded whether a craft has three sub-items or six. Mixed
+ * marks cancel, so a film with a brilliant premise and a bad ending ends up
+ * back at whatever you said it was.
+ */
+export function markAdjustment(marks?: Record<string, CraftMark>): number {
+  if (!marks) return 0;
+  let up = 0;
+  let down = 0;
+  for (const v of Object.values(marks)) {
+    if (v === 1) up += 1;
+    else if (v === -1) down += 1;
+  }
+  const marked = up + down;
+  if (marked === 0) return 0;
+  return Number(((MARK_SPAN * (up - down)) / (marked + 1)).toFixed(4));
+}
+
+/** One craft's score: what you said, moved by what you noticed. */
+export function craftValue(base: number, marks?: Record<string, CraftMark>): number {
+  const moved = (base ?? 5) + markAdjustment(marks);
+  return Number(Math.max(SCORE_MIN, Math.min(SCORE_MAX, moved)).toFixed(4));
+}
+
+/** Below this, artistry is being read off too little to mean anything. */
+export const MIN_CRAFT_IN_PLAY = 3;
+
+/** The crafts a film is actually being judged on. */
+export const craftsInPlay = (notInPlay?: CraftKey[]) =>
+  CRAFT.filter((c) => !(notInPlay ?? []).includes(c));
+
 export const AIMS: AimKey[] = [
   'laughs',
   'tension',
@@ -146,6 +288,10 @@ export interface FilmRating {
   /** Copied from the template, so editing a template never moves old scores. */
   craftWeights: Record<CraftKey, number>;
   craftScores: Record<CraftKey, number>;
+  /** What you noticed inside each craft. Absent means no opinion. */
+  craftMarks?: CraftMarks;
+  /** Crafts the film was not attempting, dropped from the weighting. */
+  craftNotInPlay?: CraftKey[];
 
   absorption: number;
   declaredAims: AimScore[];
@@ -168,6 +314,19 @@ export interface FilmRating {
   /** On the 0–100 scale, whatever scale is on screen. */
   overallOverride?: number | null;
 
+  /**
+   * The two halves of a review, asked in the same breath on purpose.
+   *
+   * Specificity is easier in the negative register — "the dialogue clunks"
+   * lands, "the dialogue was good" sounds like nothing — so a reviewer
+   * hunting for something precise to say drifts sour by default. Asking for
+   * both every time, of every film, is the whole defence: naming why a cut
+   * landed is harder than naming why one did not, and not managing it means
+   * the review is unfinished rather than the film condemned.
+   */
+  best?: string;
+  heldBack?: string;
+
   ratedAt: string;
   stayingPowerRatedAt?: string | null;
   note?: string;
@@ -186,9 +345,21 @@ export const ENJOY_W = { absorption: 0.25, payoff: 0.5, stayingPower: 0.25 };
 /** Weighted sum of the craft scores, using the rating's own snapshot. */
 export function artistry(
   scores: Record<CraftKey, number>,
-  weights: Record<CraftKey, number>
+  weights: Record<CraftKey, number>,
+  marks?: CraftMarks,
+  notInPlay?: CraftKey[]
 ): number {
-  return CRAFT.reduce((sum, c) => sum + (weights[c] ?? 0) * (scores[c] ?? 0), 0);
+  const live = craftsInPlay(notInPlay);
+  // Dropping a craft renormalises the rest, so "it was not attempting this"
+  // costs a film nothing — the same courtesy the aims already extend on the
+  // enjoyment side. With nothing left to weigh, fall back to an even split.
+  const total = live.reduce((sum, c) => sum + (weights[c] ?? 0), 0);
+  if (live.length === 0) return 0;
+  const sum = live.reduce(
+    (acc, c) => acc + (total > 0 ? (weights[c] ?? 0) : 1 / live.length) * craftValue(scores[c], marks?.[c]),
+    0
+  );
+  return total > 0 ? sum / total : sum;
 }
 
 /* ---------------------------------------------------------------- payoff */
@@ -351,8 +522,9 @@ export const PEAK_MAX = 4;
 export const axisFromPercentile = (p: number) => (p - 50) / 50;
 
 /**
- * A raw 1–10 score as a position either side of the middle, for a library too
- * small to rank against. 5.5 is the middle of the scale.
+ * A 1–10 score as a position either side of the middle. This is what the
+ * overall is built from: 5.5 is the middle of the scale, so a film's place on
+ * the plot depends on its own scores and nothing else's.
  */
 export const axisFromRaw = (score: number) => (score - 5.5) / 4.5;
 
@@ -435,7 +607,7 @@ export function axesFor(r: FilmRating): {
   provisional: boolean;
 } {
   const p = payoff(r.declaredAims ?? [], r.bonusAims ?? []);
-  const artistryCalculated = artistry(r.craftScores, r.craftWeights);
+  const artistryCalculated = artistry(r.craftScores, r.craftWeights, r.craftMarks, r.craftNotInPlay);
   const e = enjoyment(r.absorption, p.value, r.stayingPower);
   return {
     payoff: p.value,
@@ -490,6 +662,36 @@ export function deriveAll(
   return out;
 }
 
+/**
+ * Your own history on one craft, which is the only yardstick there is.
+ *
+ * The scale means what you have made it mean, so the form shows you where
+ * your middle has landed and what your own high-water mark was. It is shown,
+ * never applied: a film's score stays its own.
+ */
+export interface CraftStat {
+  median: number | null;
+  best: { title: string; score: number } | null;
+  count: number;
+}
+
+export function craftStats(ratings: FilmRating[], craft: CraftKey): CraftStat {
+  const scored = ratings
+    .filter((r) => !(r.craftNotInPlay ?? []).includes(craft))
+    .map((r) => ({ title: r.title, score: craftValue(r.craftScores[craft], r.craftMarks?.[craft]) }))
+    .filter((x) => Number.isFinite(x.score));
+  if (scored.length === 0) return { median: null, best: null, count: 0 };
+  const best = scored.reduce((a, b) => (b.score > a.score ? b : a));
+  return {
+    median: median(scored.map((x) => x.score)),
+    best: { title: best.title, score: best.score },
+    count: scored.length,
+  };
+}
+
+/** Ratings put down from memory, which are a ballpark until a rewatch. */
+export const awaitingRewatch = (ratings: FilmRating[]) => ratings.filter((r) => r.fromMemory);
+
 /** Whether the library's raw scores have drifted up and want recalibrating. */
 export function driftCheck(ratings: FilmRating[]): { drifting: boolean; artistry: number; enjoyment: number } {
   if (ratings.length < MIN_FILMS_FOR_DRIFT) {
@@ -512,6 +714,18 @@ export function validate(r: FilmRating): string[] {
   for (const c of CRAFT) {
     if (!inRange(r.craftScores[c])) problems.push(`${CRAFT_LABELS[c]} must be ${SCORE_MIN}–${SCORE_MAX}.`);
   }
+
+  const live = craftsInPlay(r.craftNotInPlay);
+  if (live.length < MIN_CRAFT_IN_PLAY) {
+    problems.push(
+      `Keep at least ${MIN_CRAFT_IN_PLAY} crafts in play — below that, artistry is read off too little to mean anything.`
+    );
+  }
+  for (const c of r.craftNotInPlay ?? []) {
+    if (r.craftMarks?.[c] && Object.keys(r.craftMarks[c] as object).length > 0) {
+      problems.push(`${CRAFT_LABELS[c]} is marked out of play, but still has notes on it.`);
+    }
+  }
   if (!inRange(r.absorption)) problems.push(`Absorption must be ${SCORE_MIN}–${SCORE_MAX}.`);
   if (!inRange(r.stayingPower)) problems.push(`Staying power must be ${SCORE_MIN}–${SCORE_MAX}.`);
 
@@ -521,6 +735,13 @@ export function validate(r: FilmRating): string[] {
   }
 
   if ((r.declaredAims ?? []).length === 0) problems.push('Declare at least one aim.');
+
+  // Held to the full discipline only once you have actually watched it: a
+  // ballpark pass over an old log is allowed to be a ballpark, and says so.
+  if (!r.fromMemory) {
+    if (!(r.best ?? '').trim()) problems.push('Name the best thing in it — every film has one.');
+    if (!(r.heldBack ?? '').trim()) problems.push('Name what held it back — every film has one of those too.');
+  }
 
   const seen = new Set<AimKey>();
   for (const a of [...(r.declaredAims ?? []), ...(r.bonusAims ?? [])]) {

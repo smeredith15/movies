@@ -11,6 +11,7 @@ import {
   SCALES,
   blankRating,
   deriveAll,
+  awaitingRewatch,
   driftCheck,
   formatScore,
   PEAK_MAX,
@@ -103,6 +104,7 @@ export function Ratings({
   const list = ratings ?? [];
   const derived = useMemo(() => deriveAll(list, shape), [list, shape]);
   const drift = useMemo(() => driftCheck(list), [list]);
+  const rewatch = useMemo(() => awaitingRewatch(list), [list]);
   const rated = new Set(list.map((r) => r.filmId));
 
   const unrated = useMemo<PickOption[]>(
@@ -147,7 +149,7 @@ export function Ratings({
       <div className="panel">
         <h2>Ratings</h2>
         <div className="banner warn" style={{ marginBottom: 0 }}>
-          Say who you are under Settings first — ratings are yours, and they rank against your own library.
+          Say who you are under Settings first — ratings are yours, kept on your own shelf.
         </div>
       </div>
     );
@@ -208,6 +210,14 @@ export function Ratings({
         )}
 
 
+        {rewatch.length > 0 && (
+          <div className="banner" style={{ marginTop: 10, marginBottom: 0 }}>
+            {rewatch.length} {rewatch.length === 1 ? 'rating is' : 'ratings are'} from memory and
+            still a ballpark — {rewatch.slice(0, 3).map((r) => r.title).join(', ')}
+            {rewatch.length > 3 && ` and ${rewatch.length - 3} more`}.
+          </div>
+        )}
+
         {drift.drifting && (
           <div className="banner warn" style={{ marginTop: 10, marginBottom: 0 }}>
             Your averages are running high — artistry {drift.artistry.toFixed(1)}, enjoyment{' '}
@@ -244,6 +254,7 @@ export function Ratings({
       {draft && (
         <RatingForm
           rating={draft}
+          library={list}
           onChange={setDraft}
           scale={scale}
           canEdit={canEdit}

@@ -168,6 +168,8 @@ export default function run(R) {
     declaredAims: [{ aim: 'ideas', score: aimScore }],
     bonusAims: [],
     stayingPower: staying,
+    best: 'the one good thing',
+    heldBack: 'the one bad thing',
     ratedAt: '2026-01-01',
     ...extra,
   });
@@ -222,6 +224,92 @@ export default function run(R) {
     check('a sober library is left alone', R.driftCheck(sober).drifting, false);
   });
 
+  suite('rating: the anchors name every stretch of the scale', () => {
+    check('a broken craft', R.anchorFor(1).label, 'Broke it');
+    check('and a nearly broken one', R.anchorFor(2.5).label, 'Broke it');
+    check('weak starts at 3', R.anchorFor(3).label, 'Weak');
+    check('not noticing is the middle, not the bottom', R.anchorFor(5).label, 'Invisible');
+    check('and stays the middle at 6.5', R.anchorFor(6.5).label, 'Invisible');
+    check('noticed and good at 7', R.anchorFor(7).label, 'Noticed, and good');
+    check('the top rung at 9', R.anchorFor(9).label, 'The reason to watch');
+    check('and at 10', R.anchorFor(10).label, 'The reason to watch');
+  });
+
+  suite('rating: marks move a craft without taking it over', () => {
+    const up = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`k${i}`, 1]));
+    check('no marks, no movement', R.markAdjustment(undefined), 0);
+    check('an empty set is the same', R.markAdjustment({}), 0);
+    check('one strength is worth half the swing', R.markAdjustment(up(1)), 1);
+    check('two are worth more', R.markAdjustment(up(2)), 1.3333);
+    check('and six more still', R.markAdjustment(up(6)), 1.7143);
+    check('but never the whole span', R.markAdjustment(up(50)) < R.MARK_SPAN, true);
+    check('a weakness mirrors it', R.markAdjustment({ a: -1 }), -1);
+    check('an even split cancels', R.markAdjustment({ a: 1, b: -1 }), 0);
+    check('three up and one down still leans up', R.markAdjustment({ a: 1, b: 1, c: 1, d: -1 }), 0.8);
+    check(
+      'a six-item craft cannot outswing a three-item one',
+      R.markAdjustment(up(6)) === R.markAdjustment({ a: 1, b: 1, c: 1, d: 1, e: 1, f: 1 }),
+      true
+    );
+  });
+
+  suite('rating: a craft score is the base plus what you noticed', () => {
+    check('nothing marked leaves it alone', R.craftValue(6), 6);
+    check('a strength lifts it', R.craftValue(6, { a: 1, b: 1 }), 7.3333);
+    check('a weakness drops it', R.craftValue(6, { a: -1, b: -1 }), 4.6667);
+    check('it cannot climb off the top', R.craftValue(10, { a: 1, b: 1, c: 1 }), 10);
+    check('nor fall off the bottom', R.craftValue(1, { a: -1, b: -1, c: -1 }), 1);
+    const allUp = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1 };
+    check('invisible marked all the way up reaches the next rung', R.anchorFor(R.craftValue(5.5, allUp)).label, 'Noticed, and good');
+  });
+
+  suite('rating: a craft out of play costs the film nothing', () => {
+    const w = R.templateById('balanced').craftWeights;
+    const flat = { writing: 7, direction: 7, performances: 7, visuals: 2, editingSound: 7, ambition: 7 };
+    check('a weak craft drags the average', to4(R.artistry(flat, w)) < 7, true);
+    check('dropping it renormalises the rest', to4(R.artistry(flat, w, undefined, ['visuals'])), 7);
+    check('the old two-argument call is untouched', to4(R.artistry(flat, w)), to4(R.artistry(flat, w, undefined, [])));
+    const marked = R.artistry(flat, w, { writing: { premise: 1, dialogue: 1 } }, ['visuals']);
+    check('and marks still apply to what is left', marked > 7, true);
+  });
+
+  suite('rating: every craft has something to look for', () => {
+    check('all six are covered', R.CRAFT.every((c) => (R.SUB_ITEMS[c] ?? []).length >= 3), true);
+    check('the keys are unique inside a craft', R.CRAFT.every((c) => new Set(R.SUB_ITEMS[c].map((i) => i.key)).size === R.SUB_ITEMS[c].length), true);
+    check('and every one explains itself', R.CRAFT.every((c) => R.SUB_ITEMS[c].every((i) => i.label && i.hint)), true);
+
+    // The keys are stored in the ratings files, so renaming one would quietly
+    // drop a mark and move a score that was already settled. Changing this
+    // list is allowed; doing it by accident is not.
+    check(
+      'the stored keys are pinned',
+      R.CRAFT.map((c) => `${c}:${R.SUB_ITEMS[c].map((i) => i.key).join('+')}`).join(' '),
+      'writing:premise+dialogue+structure+characters+ending+line ' +
+        'direction:staging+camera+tone+pacing+shot ' +
+        'performances:lead+supporting+chemistry+casting ' +
+        'visuals:photography+design+costume+effects+palette ' +
+        'editingSound:rhythm+clarity+sound+score ' +
+        'ambition:originality+risk+earned'
+    );
+  });
+
+  suite('rating: your own history is the only yardstick', () => {
+    const lib = [film('a', 8, 5, 5, 5), film('b', 4, 5, 5, 5), film('c', 6, 5, 5, 5)];
+    const st = R.craftStats(lib, 'writing');
+    check('it counts what it has', st.count, 3);
+    check('the middle is the middle', st.median, 6);
+    check('and the high-water mark is named', `${st.best.title} ${st.best.score}`, 'a 8');
+    check('a craft out of play is left out of it', R.craftStats([...lib, film('d', 10, 5, 5, 5, { craftNotInPlay: ['writing'] })], 'writing').count, 3);
+    check('an empty library has no yardstick', R.craftStats([], 'writing').median, null);
+    check('marks count toward it', R.craftStats([film('a', 6, 5, 5, 5, { craftMarks: { writing: { premise: 1 } } })], 'writing').best.score, 7);
+  });
+
+  suite('rating: the memory pile is listed for a rewatch', () => {
+    const lib = [film('a', 7, 7, 7, 7), film('b', 7, 7, 7, 7, { fromMemory: true })];
+    check('only the ballpark ones', R.awaitingRewatch(lib).map((r) => r.id).join(), 'b');
+    check('and none when they are all fresh', R.awaitingRewatch([film('a', 7, 7, 7, 7)]).length, 0);
+  });
+
   suite('rating: what the form will not let you save', () => {
     const ok = film('a', 7, 7, 7, 7);
     check('a sound rating has nothing to say', R.validate(ok).length, 0);
@@ -230,6 +318,25 @@ export default function run(R) {
     check('an unscored staying power is fine', R.validate({ ...ok, stayingPower: null }).length, 0);
     check('no declared aim is not', R.validate({ ...ok, declaredAims: [] }).length, 1);
     check('an aim cannot be in both lists', R.validate({ ...ok, bonusAims: [{ aim: 'ideas', score: 8 }] }).length, 1);
+    check('a review with no best thing is unfinished', R.validate({ ...ok, best: '  ' }).length, 1);
+    check('and so is one with nothing held back', R.validate({ ...ok, heldBack: '' }).length, 1);
+    check('a film seen is held to both', R.validate({ ...ok, best: '', heldBack: '' }).length, 2);
+    check('a ballpark from memory is not', R.validate({ ...ok, best: '', heldBack: '', fromMemory: true }).length, 0);
+    check(
+      'artistry cannot be read off two crafts',
+      R.validate({ ...ok, craftNotInPlay: ['visuals', 'editingSound', 'ambition', 'direction'] }).length,
+      1
+    );
+    check(
+      'three is enough',
+      R.validate({ ...ok, craftNotInPlay: ['visuals', 'editingSound', 'ambition'] }).length,
+      0
+    );
+    check(
+      'a craft cannot be out of play and marked up at once',
+      R.validate({ ...ok, craftNotInPlay: ['visuals'], craftMarks: { visuals: { palette: 1 } } }).length,
+      1
+    );
   });
 
   suite('rating: a blank rating starts from its template', () => {
@@ -238,7 +345,9 @@ export default function run(R) {
     check('with the weights copied, not shared', b.craftWeights === R.templateById('comedy').craftWeights, false);
     check('the suggested aims are pre-declared', b.declaredAims.map((a) => a.aim).join(','), 'laughs,charm');
     check('staying power is not scored yet', b.stayingPower, null);
-    check('and the whole thing validates', R.validate(b).length, 0);
+    check('and a fresh one needs its two sentences', R.validate(b).length, 2);
+    check('which a memory pass is excused', R.validate({ ...b, fromMemory: true }).length, 0);
+    check('nothing is marked to begin with', b.craftMarks, undefined);
   });
 }
 
