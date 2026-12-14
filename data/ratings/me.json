@@ -977,7 +977,24 @@
     "stayingPower": 4.5,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
-    "fromMemory": false
+    "fromMemory": false,
+    "craftMarks": {
+      "writing": {
+        "premise": 1,
+        "dialogue": -1,
+        "ending": -1,
+        "characters": -1
+      },
+      "direction": {
+        "shot": 1
+      },
+      "visuals": {
+        "design": 1
+      },
+      "ambition": {
+        "originality": 1
+      }
+    }
   },
   {
     "id": "r_mxmpo7s2pz5df",
