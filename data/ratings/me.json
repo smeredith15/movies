@@ -851,13 +851,13 @@
       "performances": 6.5,
       "visuals": 10,
       "editingSound": 9,
-      "ambition": 9
+      "ambition": 8.5
     },
     "absorption": 7.5,
     "declaredAims": [
       {
         "aim": "spectacle",
-        "score": 9.5
+        "score": 9
       },
       {
         "aim": "tension",
@@ -871,7 +871,7 @@
       },
       {
         "aim": "atmosphere",
-        "score": 9
+        "score": 8.5
       }
     ],
     "stayingPower": 7,
