@@ -172,7 +172,8 @@
     ],
     "stayingPower": 7.5,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   },
   {
     "id": "r_mxmo16dgvgnl4",
