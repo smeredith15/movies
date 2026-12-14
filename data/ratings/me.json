@@ -644,5 +644,58 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
+  },
+  {
+    "id": "r_mxmp3k6jrz3zl",
+    "filmId": "anora-2024",
+    "title": "Anora",
+    "filmYear": 2024,
+    "genre": null,
+    "templateId": "balanced",
+    "craftWeights": {
+      "writing": 0.18,
+      "direction": 0.18,
+      "performances": 0.18,
+      "visuals": 0.18,
+      "editingSound": 0.18,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 10,
+      "direction": 10,
+      "performances": 10,
+      "visuals": 7.5,
+      "editingSound": 7.5,
+      "ambition": 9
+    },
+    "absorption": 9.5,
+    "declaredAims": [
+      {
+        "aim": "laughs",
+        "score": 8
+      },
+      {
+        "aim": "tension",
+        "score": 9
+      },
+      {
+        "aim": "emotionalImpact",
+        "score": 9.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "atmosphere",
+        "score": 7.5
+      },
+      {
+        "aim": "charm",
+        "score": 7
+      }
+    ],
+    "stayingPower": 9.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
