@@ -927,5 +927,44 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": false
+  },
+  {
+    "id": "r_mxmpo7s2pz5df",
+    "filmId": "the-man-with-the-bag-2026",
+    "title": "The Man with the Bag",
+    "filmYear": 2026,
+    "genre": "Comedy",
+    "templateId": "action",
+    "craftWeights": {
+      "writing": 0.1,
+      "direction": 0.2,
+      "performances": 0.1,
+      "visuals": 0.25,
+      "editingSound": 0.25,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 6,
+      "direction": 6,
+      "performances": 5.5,
+      "visuals": 6,
+      "editingSound": 5.5,
+      "ambition": 6.5
+    },
+    "absorption": 5.5,
+    "declaredAims": [
+      {
+        "aim": "spectacle",
+        "score": 6
+      },
+      {
+        "aim": "tension",
+        "score": 4.5
+      }
+    ],
+    "bonusAims": [],
+    "stayingPower": 4,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
   }
 ]
