@@ -697,5 +697,49 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
+  },
+  {
+    "id": "r_mxmp7mvzmmoga",
+    "filmId": "another-simple-favor-2025",
+    "title": "Another Simple Favor",
+    "filmYear": 2025,
+    "genre": null,
+    "templateId": "thriller",
+    "craftWeights": {
+      "writing": 0.2,
+      "direction": 0.25,
+      "performances": 0.1,
+      "visuals": 0.15,
+      "editingSound": 0.2,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 4,
+      "direction": 5.5,
+      "performances": 6.5,
+      "visuals": 7,
+      "editingSound": 4.5,
+      "ambition": 5
+    },
+    "absorption": 6,
+    "declaredAims": [
+      {
+        "aim": "tension",
+        "score": 6.5
+      },
+      {
+        "aim": "atmosphere",
+        "score": 7.5
+      },
+      {
+        "aim": "laughs",
+        "score": 7
+      }
+    ],
+    "bonusAims": [],
+    "stayingPower": 4.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
