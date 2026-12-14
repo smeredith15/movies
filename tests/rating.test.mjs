@@ -187,23 +187,31 @@ export default function run(R) {
     );
   });
 
-  suite('rating: a small library is scored against the scale, not the shelf', () => {
+  suite('rating: a film is scored against the scale, not the shelf', () => {
     const few = [film('a', 9, 9, 9, 9), film('b', 3, 3, 3, 3)];
     const d = R.deriveAll(few);
-    check('there is no ranking yet', d.get('a').artistryPercentile, null);
-    check('so the basis says so', d.get('a').basis, 'absolute');
-    check('a strong film still scores well', d.get('a').overall > 80, true);
+    check('a strong film scores well', d.get('a').overall > 80, true);
     check('and a weak one badly', d.get('b').overall < 25, true);
   });
 
-  suite('rating: a full library ranks against itself', () => {
+  suite('rating: adding films never moves the ones already rated', () => {
+    const alone = R.deriveAll([film('a', 7, 7, 7, 7)]).get('a');
+    const crowd = Array.from({ length: 30 }, (_, i) => film(`f${i}`, 10, 10, 10, 10));
+    const among = R.deriveAll([film('a', 7, 7, 7, 7), ...crowd]).get('a');
+    check('the axes hold', [to4(among.artistry), to4(among.enjoyment)].join(), [to4(alone.artistry), to4(alone.enjoyment)].join());
+    check('and so does the overall', to4(among.overall), to4(alone.overall));
+    const weak = R.deriveAll([film('a', 7, 7, 7, 7), ...Array.from({ length: 30 }, (_, i) => film(`w${i}`, 1, 1, 1, 1))]).get('a');
+    check('a library of duds does not inflate it either', to4(weak.overall), to4(alone.overall));
+    check('the same scores always give the same number', to4(alone.overall), 66.6667);
+  });
+
+  suite('rating: percentiles are still there, for the plot', () => {
     const lib = Array.from({ length: 12 }, (_, i) => film(`f${i}`, 2 + i * 0.5, 5, 5, 5));
     const d = R.deriveAll(lib);
-    check('percentiles appear', d.get('f0').basis, 'percentile');
     check('the weakest is at the bottom', to4(d.get('f0').artistryPercentile), 4.1667);
     check('the strongest at the top', to4(d.get('f11').artistryPercentile), 95.8333);
-    check('and the overall follows', d.get('f11').overall > d.get('f0').overall, true);
-    check('an overridden axis is what ranks', R.deriveAll([...lib, film('x', 2, 5, 5, 5, { artistryOverride: 10 })]).get('x').artistryPercentile > 90, true);
+    check('a lone film is its own middle', R.deriveAll([film('a', 6, 6, 6, 6)]).get('a').artistryPercentile, 50);
+    check('and an overridden axis is what ranks', R.deriveAll([...lib, film('x', 2, 5, 5, 5, { artistryOverride: 10 })]).get('x').artistryPercentile > 90, true);
   });
 
   suite('rating: calibration drift is only flagged once there is a library', () => {
