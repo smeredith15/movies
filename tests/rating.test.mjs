@@ -79,16 +79,16 @@ export default function run(R) {
   });
 
   suite('overall: topping one axis puts a floor under a film', () => {
-    check('best made, worst to sit through', to4(o(100, 0)), 70.7107);
-    check('and the other way round', to4(o(0, 100)), 70.7107);
-    check('which is the stated floor', to4(R.floorForATopAxis()), 70.7107);
-    check('no film with a top axis falls below it', [0, 10, 25, 50, 75].every((e) => o(100, e) >= 70.7), true);
+    check('best made, worst to sit through', to4(o(100, 0)), 77.7203);
+    check('and the other way round', to4(o(0, 100)), 77.7203);
+    check('which is the stated floor', to4(R.floorForATopAxis()), 77.7203);
+    check('no film with a top axis falls below it', [0, 10, 25, 50, 75].every((e) => o(100, e) >= 77.7), true);
     check('a plain average would have left it at the middle', to4(o(100, 0, { peak: 1 })), 50);
   });
 
   suite('overall: the weak axis moves it smoothly, never in jumps', () => {
-    check('artistry 25 with top enjoyment', to4(o(25, 100)), 72.8869);
-    check('artistry 30 with top enjoyment', to4(o(30, 100)), 73.8241);
+    check('artistry 25 with top enjoyment', to4(o(25, 100)), 78.3405);
+    check('artistry 30 with top enjoyment', to4(o(30, 100)), 78.7396);
     check('five percentile points are worth under a point', o(30, 100) - o(25, 100) < 1, true);
     let worst = 0;
     for (let a = 0; a <= 100; a++) {
@@ -100,7 +100,7 @@ export default function run(R) {
   });
 
   suite('overall: the top of the scale needs both axes', () => {
-    check('excellent at one thing, middling at the other', to4(o(100, 50)), 79.0569);
+    check('excellent at one thing, middling at the other', to4(o(100, 50)), 81.7375);
     check('which is short of the top', o(100, 50) < 90, true);
     check('still short with the weak axis at the median', o(100, 51) < 90, true);
     check('near the top on both gets there', o(99, 99) > 98, true);
@@ -129,6 +129,7 @@ export default function run(R) {
     check('at 1 it is the plain average', to4(o(100, 50, { peak: 1 })), 75);
     check('at 1 the two axes cancel exactly', to4(o(75, 25, { peak: 1 })), 50);
     check('turning it up lifts the lopsided film', o(100, 50, { peak: 3 }) > o(100, 50, { peak: 2 }), true);
+    check('and turning it down lowers it', o(100, 50, { peak: 1.5 }) < o(100, 50), true);
     check('and raises the floor under a top axis', R.floorForATopAxis({ peak: 3 }) > R.floorForATopAxis({ peak: 2 }), true);
     check('an even pair is untouched by it', to4(o(75, 75, { peak: 4 })), 75);
     check('scores outside the library range are clamped, not extrapolated', to4(R.overallFromAxes(4, 4)), 100);
@@ -243,7 +244,7 @@ export function runPlotHelpers(R) {
       R.solveU(50, 0.5),
       null
     );
-    check('it bends away from the corner rather than running straight', to4(R.solveU(50, -1)), 0.4142);
+    check('it bends away from the corner rather than running straight', to4(R.solveU(50, -1)), 0.2867);
     check('a band line runs left to right', R.contour(80).every((p, i, a) => i === 0 || p.v > a[i - 1].v), true);
   });
 

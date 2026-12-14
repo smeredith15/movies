@@ -447,20 +447,22 @@ axis from being dragged back to the middle by the other:
 |---|---|---|
 | 100 | 100 | **100** |
 | 100 | 90 | 95 |
-| 100 | 50 | 79 |
-| 30 | 100 | 74 |
-| 25 | 100 | 73 |
-| 100 | 0 | **71** |
+| 100 | 50 | 82 |
+| 30 | 100 | 79 |
+| 25 | 100 | 78 |
+| 100 | 0 | **78** |
 | 75 | 75 | 75 |
 | 50 | 50 | **50** |
 | 25 | 25 | 25 |
 | 0 | 0 | **0** |
 
-**Peak** is the single knob, default 2, adjustable under *how the overall score
+**Peak** is the single knob, default 2.75, adjustable under *how the overall score
 is shaped*. At 1 it is the plain average, where the two axes cancel out exactly
 and a film can top one axis and still land at 50. Above 1 the contours bow away
 from the corners, and topping your library on one axis puts a hard floor under
-the film — **71 at the default setting**, whatever it does on the other.
+the film — **78 at the default setting**, whatever it does on the other. At
+exactly 2 the contours are circles centred on the worst corner; the default
+sits past that, so they bow a little further towards a square.
 
 Three consequences, all deliberate:
 
@@ -474,8 +476,8 @@ Three consequences, all deliberate:
 
 There is no cliff anywhere: the steepest the score moves is **under one point
 per percentile**, at the edge of the plot, and half a point at the centre. A
-film at artistry 25 / enjoyment 100 scores 72.9, and at artistry 30 it scores
-73.8.
+film at artistry 25 / enjoyment 100 scores 78.3, and at artistry 30 it scores
+78.7.
 
 Under ten rated films there is nothing to rank against, so the score is read
 straight off the 1–10 scale and the tab says so.
@@ -733,7 +735,7 @@ fills them in.
 ```bash
 npm install
 npm run dev     # local development
-npm test        # 716 assertions over the rules, the rotation and the parsers
+npm test        # 717 assertions over the rules, the rotation and the parsers
 npm run build
 ```
 

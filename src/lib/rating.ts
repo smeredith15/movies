@@ -293,13 +293,15 @@ export interface OverallShape {
    * How much a peak counts for.
    *
    * 1 is a straight average of the two axes. Above it, the stronger axis
-   * carries further — at 2 a film that tops your library on one axis cannot
-   * fall below 71 however badly it does on the other.
+   * carries further — at 2.75 a film that tops your library on one axis
+   * cannot fall below 78 however badly it does on the other. At exactly 2
+   * the contours are circles; past that they bow further, towards a square
+   * cornered on the worst film.
    */
   peak: number;
 }
 
-export const DEFAULT_SHAPE: OverallShape = { peak: 2 };
+export const DEFAULT_SHAPE: OverallShape = { peak: 2.75 };
 
 /**
  * One number out of two axes.
