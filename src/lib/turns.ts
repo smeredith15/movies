@@ -1,5 +1,6 @@
 import type { Adjustment, Config, Person, Watch } from './types';
 import { oldestFirst } from './watchOrder';
+import { isSolo } from '../../shared/eligibility.js';
 
 export interface TurnEvent {
   date: string;
@@ -82,10 +83,10 @@ export function computeTurnState(
     | ({ _kind: 'watch' } & Watch)
     | ({ _kind: 'adjustment' } & Adjustment);
 
-  // Joint and unattributed viewings sit outside the rotation: neither can be
-  // charged to anyone's turn.
+  // Joint, unattributed and solo viewings sit outside the rotation: none of
+  // them can be charged to anyone's turn.
   const turnPicks = watches.filter(
-    (w) => w.consumesTurn && (w.picker === 'me' || w.picker === 'her')
+    (w) => w.consumesTurn && !isSolo(w) && (w.picker === 'me' || w.picker === 'her')
   );
 
   // An undated pick has no place in the sequence — it is counted and reported

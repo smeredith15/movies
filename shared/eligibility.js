@@ -234,6 +234,17 @@ export function resolveEligibility(movie, override, opts = {}) {
 }
 
 /**
+ * Whether only one of us was in the room.
+ *
+ * Absent means both, which is what a movie night is. A film watched alone is
+ * still worth rating and still belongs in the history, but it is not a pick:
+ * it takes nobody's turn and never reaches the ballot.
+ */
+export function isSolo(watch) {
+  return Boolean(watch?.watchedBy) && watch.watchedBy !== 'both';
+}
+
+/**
  * Whether a viewing puts a film on its year's ballot.
  *
  * The date decides it: watched on or before the ceremony that closes the film
@@ -244,6 +255,10 @@ export function resolveEligibility(movie, override, opts = {}) {
  */
 export function ballotStatus(watch, filmYear, oscarOverrides = {}) {
   const closes = oscarDateForFilmYear(filmYear, oscarOverrides);
+
+  // Solo viewings are out of the running whatever else is set: the ballot is
+  // something the two of us vote on, so it only knows films we both saw.
+  if (isSolo(watch)) return { onBallot: false, source: 'solo', closes };
 
   if (typeof watch?.onBallot === 'boolean') {
     return { onBallot: watch.onBallot, source: 'manual', closes };

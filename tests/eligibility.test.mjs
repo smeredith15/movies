@@ -1,6 +1,8 @@
 import { check, suite } from './harness.mjs';
 import {
   computeEligibility,
+  isSolo,
+  ballotStatus,
   isOscarDateEstimated,
   oscarDateForFilmYear,
   passesInclusionGate,
@@ -86,5 +88,26 @@ export default function run() {
     check('exclusion drops it entirely', resolveEligibility(movie, { excluded: true }).year, null);
     check('no override leaves the computed answer', resolveEligibility(movie, null).year, 2026);
     check('an override matching the computation is not flagged', resolveEligibility(movie, { eligibilityYear: 2026 }).overridden, false);
+  });
+
+  suite('eligibility: a film watched alone is not a movie night', () => {
+    check('both of us is the default', isSolo({ date: '2026-02-01' }), false);
+    check('and saying so explicitly is the same', isSolo({ watchedBy: 'both' }), false);
+    check('one of us alone is solo', isSolo({ watchedBy: 'me' }), true);
+    check('either one of us', isSolo({ watchedBy: 'her' }), true);
+    check('nothing at all is not solo', isSolo(null), false);
+  });
+
+  suite('eligibility: a solo viewing never reaches the ballot', () => {
+    const inWindow = { date: '2026-02-01' };
+    check('the same date would normally qualify', ballotStatus(inWindow, 2026).onBallot, true);
+    check('watched alone, it does not', ballotStatus({ ...inWindow, watchedBy: 'me' }, 2026).onBallot, false);
+    check('and says why', ballotStatus({ ...inWindow, watchedBy: 'me' }, 2026).source, 'solo');
+    check(
+      'even ticking it on by hand does not get it there',
+      ballotStatus({ ...inWindow, watchedBy: 'her', onBallot: true }, 2026).onBallot,
+      false
+    );
+    check('the closing date is still reported', ballotStatus({ watchedBy: 'me' }, 2026).closes, '2027-03-14');
   });
 }

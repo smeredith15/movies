@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Config, Picker, Venue, Watch } from '../lib/types';
+import type { Config, Person, Picker, Venue, Watch } from '../lib/types';
 import { newId } from '../lib/store';
 import { TitleInput } from './TitleInput';
 
@@ -21,6 +21,7 @@ export function WatchForm({
   const [picker, setPicker] = useState<Picker>('me');
   const [consumes, setConsumes] = useState(true);
   const [touchedConsumes, setTouchedConsumes] = useState(false);
+  const [watchedBy, setWatchedBy] = useState<'both' | Person>('both');
   const [note, setNote] = useState('');
 
   // Theater trips are decided together, so they default to joint and free.
@@ -42,6 +43,8 @@ export function WatchForm({
     if (next !== 'joint' && !touchedConsumes) setConsumes(true);
   }
 
+  const solo = watchedBy !== 'both';
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!title.trim()) return;
@@ -51,8 +54,10 @@ export function WatchForm({
       title: title.trim(),
       movieId,
       venue,
-      picker,
-      consumesTurn: picker === 'joint' ? false : consumes,
+      picker: solo ? watchedBy : picker,
+      // A film one of us watched alone is not a pick, so it cannot take a turn.
+      consumesTurn: solo || picker === 'joint' ? false : consumes,
+      ...(solo ? { watchedBy } : {}),
       note: note.trim() || undefined,
     });
     setTitle('');
@@ -91,8 +96,24 @@ export function WatchForm({
         </label>
 
         <label className="field">
+          <span>Watched by</span>
+          <select
+            value={watchedBy}
+            onChange={(e) => setWatchedBy(e.target.value as 'both' | Person)}
+          >
+            <option value="both">Both of us</option>
+            <option value="me">{config.people.me} alone</option>
+            <option value="her">{config.people.her} alone</option>
+          </select>
+        </label>
+
+        <label className="field">
           <span>Picked by</span>
-          <select value={picker} onChange={(e) => changePicker(e.target.value as Picker)}>
+          <select
+            value={solo ? watchedBy : picker}
+            disabled={solo}
+            onChange={(e) => changePicker(e.target.value as Picker)}
+          >
             <option value="me">{config.people.me}</option>
             <option value="her">{config.people.her}</option>
             <option value="joint">Both of us</option>
@@ -112,15 +133,16 @@ export function WatchForm({
           <label className="check">
             <input
               type="checkbox"
-              checked={picker === 'joint' ? false : consumes}
-              disabled={picker === 'joint'}
+              checked={solo || picker === 'joint' ? false : consumes}
+              disabled={solo || picker === 'joint'}
               onChange={(e) => {
                 setConsumes(e.target.checked);
                 setTouchedConsumes(true);
               }}
             />
             Uses a turn
-            {picker === 'joint' && <span className="muted"> — joint picks never do</span>}
+            {solo && <span className="muted"> — watched alone, so it takes no turn and skips the ballot</span>}
+            {!solo && picker === 'joint' && <span className="muted"> — joint picks never do</span>}
           </label>
           <button className="primary" type="submit" disabled={busy || !title.trim()}>
             {busy ? 'Saving…' : 'Add watch'}
