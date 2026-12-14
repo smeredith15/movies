@@ -129,5 +129,49 @@
     "stayingPower": 3.5,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14"
+  },
+  {
+    "id": "r_mxmnzgr0w2tfx",
+    "filmId": "a-complete-unknown-2024",
+    "title": "A Complete Unknown",
+    "filmYear": 2024,
+    "genre": null,
+    "templateId": "drama",
+    "craftWeights": {
+      "writing": 0.3,
+      "direction": 0.15,
+      "performances": 0.3,
+      "visuals": 0.1,
+      "editingSound": 0.05,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 7.5,
+      "direction": 7,
+      "performances": 9.5,
+      "visuals": 8,
+      "editingSound": 9,
+      "ambition": 6.5
+    },
+    "absorption": 8,
+    "declaredAims": [
+      {
+        "aim": "emotionalImpact",
+        "score": 7.5
+      },
+      {
+        "aim": "ideas",
+        "score": 7
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "spectacle",
+        "score": 7.5
+      }
+    ],
+    "stayingPower": 7.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
   }
 ]
