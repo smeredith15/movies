@@ -414,6 +414,90 @@ for this film** moves them for that film alone, because the weights are
 snapshotted onto the rating. Editing a template never reaches back and changes
 a score you already gave.
 
+**The scale is named, not numbered.** "Was the editing a 7 or an 8" is a
+question you cannot answer until your eye is trained; "which of these five
+sentences is true" is one you can answer from the first film:
+
+| | |
+|---|---|
+| **1–2 Broke it** | Pulled me out of the film; actively wrong |
+| **3–4 Weak** | I noticed it, and it was not working |
+| **5–6 Invisible** | Did not notice anything; nothing went wrong |
+| **7–8 Noticed, and good** | Caught my attention doing something right |
+| **9–10 The reason to watch** | Among the best of this I have seen |
+
+The middle rung is the load-bearing one. Not noticing a craft is not a failure
+to rate it — invisible editing is the classical ideal, and it belongs in the
+middle of the scale rather than nowhere on it. The cost is honest and worth
+naming: brilliant invisible work and merely adequate work both land at 5–6.
+That is the true resolution of an untrained eye, and as yours sharpens the
+scores will spread upward on their own.
+
+**Sub-items.** Each craft carries three to six things to look for — premise,
+dialogue, structure, character work, ending and a line that stuck, under
+writing; staging, camera, tone, pacing and a shot that stuck, under direction;
+and so on. Each is unmarked by default and can be set a strength (▲) or a
+weakness (▼). They exist as much to teach the eye as to move the number: a
+craft you cannot yet read gets items concrete enough to watch for next time.
+
+Each craft carries a **What to look for** list spelling out what each item
+means, because the point of the ones you cannot read yet is to tell you what to
+watch for next time. Sub-item keys are stored in the ratings files, so a test
+pins the list: adding to it is fine, but renaming a key would quietly drop a
+mark and move a score that was already settled, and the test makes that a
+deliberate act rather than an accident.
+
+Unmarked means *not in play or unremarkable*, which solves the twist problem
+for free — a film without a twist is simply never marked on one, exactly as a
+film that was not going for laughs never declares that aim.
+
+The marks move the craft score by the **mean of them, shrunk toward no
+opinion**: `2 × (▲ − ▼) ÷ (marks + 1)`. Dividing by one more than the number of
+marks is what makes more evidence count for more — a single strength moves half
+as far as four of them — while keeping the swing bounded whether a craft has
+three sub-items or six, so a six-item craft can never outswing a three-item
+one. Mixed marks cancel, so a brilliant premise and a bad ending leave the film
+back at whatever you said it was. The ceiling is one full rung: a craft you
+marked all the way up climbs from *invisible* to *noticed, and good*, and no
+further. The base score stays the statement; the marks are the evidence for it.
+
+Seeing the gap between the two is the point. If six marked strengths push a 6
+up to 7.3 and that feels wrong, the 6 was wrong — and noticing that is the
+whole exercise.
+
+**Not its game.** Any craft can be dropped, and the remaining weights
+renormalise to carry the whole film, so a chamber drama attempting nothing
+visual is not marked down for it. This is the same courtesy the aims already
+extend on the enjoyment side, which the artistry axis went without. Dropping a
+craft clears its marks, so nothing is scored in secret, and at least three must
+stay in play — below that, artistry is being read off too little to mean
+anything.
+
+**Calibration.** Each craft shows your own middle across the films you have
+rated and your own high-water mark, by name. The scale means what you have made
+it mean, and that is the only yardstick there is. It is shown and never
+applied: a film's score stays its own.
+
+### The review
+
+Two fields, asked in the same breath, of every film:
+
+> **Best thing in it** — even in a bad one
+> **What held it back** — even in a great one
+
+This is the anti-cynicism mechanism, and the cause it addresses is structural
+rather than moral. Specificity is easier in the negative register — "the
+dialogue clunks" lands, "the dialogue was good" sounds like nothing — so a
+reviewer hunting for something precise to say drifts sour by default. It is a
+status move: noticing flaws reads as expertise. The corrective is not restraint
+but symmetry. Someone who can say precisely why a cut landed is more expert
+than someone who can only say it was clumsy, and treating "I could not name
+anything good" as an **unfinished review** rather than a damning one is the
+whole defence.
+
+Both are required to save — unless the rating is **from memory**, where a
+ballpark is allowed to be a ballpark and the tab lists it for a rewatch.
+
 ### Enjoyment
 
 Absorption (25%), payoff (50%) and staying power (25%).

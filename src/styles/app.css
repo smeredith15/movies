@@ -11,6 +11,10 @@
   --joint: #8fd6a0;
   --warn: #f0b354;
   --danger: #f2756a;
+  /* The two registers of a mark. Named apart from the person colours so the
+     meaning does not drift, and always carried by the glyph as well. */
+  --up: #8fd6a0;
+  --down: #f2756a;
   --radius: 10px;
 }
 
@@ -415,4 +419,51 @@ svg.stars { width: 72px; height: 14px; display: block; }
 @media (max-width: 680px) {
   .r-axes { display: none; }
   .plot-quad { font-size: 8px; }
+}
+
+/* --------------------------------------------------------- craft rows */
+.craft { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.craft:last-of-type { border-bottom: 0; }
+.craft.out { opacity: 0.6; }
+.craft .slider-head { gap: 10px; }
+.craft-hint { margin: 1px 0 0; }
+.craft input[type=range] { width: 100%; margin: 8px 0 2px; }
+.craft-read { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+.craft-read .anchor em { font-style: normal; }
+.craft-read output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+button.ghost.small.inplay { flex-shrink: 0; font-size: 12px; padding: 2px 8px; }
+button.ghost.small.inplay.on { color: var(--accent); border-color: var(--accent); }
+
+.subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+button.sub {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; font-size: 12px; min-height: 32px; cursor: pointer;
+}
+button.sub:hover:not(:disabled) { border-color: var(--muted); color: var(--text); }
+button.sub .mark { font-size: 9px; width: 9px; text-align: center; }
+button.sub.up { color: var(--text); border-color: var(--up); }
+button.sub.up .mark { color: var(--up); }
+button.sub.down { color: var(--text); border-color: var(--down); }
+button.sub.down .mark { color: var(--down); }
+.calib { margin: 8px 0 0; }
+.look-for { margin-top: 8px; }
+.look-for summary { cursor: pointer; }
+.look-for summary:hover { color: var(--text); }
+.look-for dl { margin: 6px 0 0; padding-left: 2px; }
+.look-for dl > div { display: flex; gap: 8px; padding: 2px 0; }
+.look-for dt { flex: 0 0 38%; font-weight: 600; }
+.look-for dd { margin: 0; flex: 1; }
+
+.slider textarea {
+  width: 100%; margin-top: 4px; padding: 8px 10px; resize: vertical;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--text); font: inherit; font-size: 14px;
+}
+.slider textarea:focus { outline: none; border-color: var(--accent); }
+
+@media (max-width: 520px) {
+  /* The term column stops paying for itself once it wraps every line. */
+  .look-for dl > div { display: block; }
+  .look-for dd { margin-top: 1px; }
 }
