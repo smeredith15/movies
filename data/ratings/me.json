@@ -664,7 +664,7 @@
       "writing": 10,
       "direction": 10,
       "performances": 10,
-      "visuals": 7.5,
+      "visuals": 8,
       "editingSound": 7.5,
       "ambition": 9
     },
@@ -680,7 +680,7 @@
       },
       {
         "aim": "emotionalImpact",
-        "score": 9.5
+        "score": 10
       }
     ],
     "bonusAims": [
