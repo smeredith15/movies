@@ -495,8 +495,11 @@ than someone who can only say it was clumsy, and treating "I could not name
 anything good" as an **unfinished review** rather than a damning one is the
 whole defence.
 
-Both are required to save — unless the rating is **from memory**, where a
-ballpark is allowed to be a ballpark and the tab lists it for a rewatch.
+Neither is required to save. A prompt you cannot get past stops being a
+discipline and starts being a toll, paid in whatever words clear it — the
+asking is the mechanism, and the asking happens either way. Ratings put down
+**from memory** are listed for a rewatch, which is the natural time to fill
+them in.
 
 ### Enjoyment
 

@@ -521,8 +521,8 @@ export function RatingForm({
       <h3 style={{ marginTop: 18 }}>The review</h3>
       <p className="small muted" style={{ marginTop: 0 }}>
         Both, every time, for every film. Naming why something worked is harder than naming why it
-        did not, which is exactly why it is the half worth practising — and why failing to manage it
-        means the review is unfinished rather than the film condemned.
+        did not, which is exactly why it is the half worth practising. Neither is required to save —
+        a film you cannot find the words for yet is worth coming back to, not worth stalling on.
       </p>
       <label className="slider">
         <span className="slider-label">Best thing in it</span>
@@ -546,8 +546,7 @@ export function RatingForm({
       </label>
       {rating.fromMemory && (
         <p className="small muted" style={{ marginTop: 0 }}>
-          Optional on a memory pass — a ballpark is allowed to be a ballpark. Worth filling in at the
-          rewatch.
+          Worth filling in at the rewatch, when the film is fresh again.
         </p>
       )}
 
