@@ -128,7 +128,8 @@
     "bonusAims": [],
     "stayingPower": 3.5,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   },
   {
     "id": "r_mxmnzgr0w2tfx",
