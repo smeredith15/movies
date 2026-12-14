@@ -838,7 +838,8 @@
     "bonusAims": [],
     "stayingPower": 6,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   },
   {
     "id": "r_mxmpcpu66ac2k",
