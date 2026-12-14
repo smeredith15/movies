@@ -789,5 +789,45 @@
     "stayingPower": 6,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14"
+  },
+  {
+    "id": "r_mxmpcpu66ac2k",
+    "filmId": "argylle-2024",
+    "title": "Argylle",
+    "filmYear": 2024,
+    "genre": null,
+    "templateId": "action",
+    "craftWeights": {
+      "writing": 0.1,
+      "direction": 0.2,
+      "performances": 0.1,
+      "visuals": 0.25,
+      "editingSound": 0.25,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 7,
+      "direction": 5,
+      "performances": 5,
+      "visuals": 6.5,
+      "editingSound": 5,
+      "ambition": 6
+    },
+    "absorption": 6,
+    "declaredAims": [
+      {
+        "aim": "spectacle",
+        "score": 7
+      },
+      {
+        "aim": "tension",
+        "score": 6.5
+      }
+    ],
+    "bonusAims": [],
+    "stayingPower": 6,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
