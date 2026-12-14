@@ -1060,6 +1060,15 @@
     ],
     "stayingPower": 6,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "craftMarks": {
+      "writing": {
+        "dialogue": 1,
+        "premise": -1
+      },
+      "ambition": {
+        "risk": -1
+      }
+    }
   }
 ]
