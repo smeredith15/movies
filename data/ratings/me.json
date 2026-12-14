@@ -264,5 +264,62 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
+  },
+  {
+    "id": "r_mxmo6e0exdbow",
+    "filmId": "a-house-of-dynamite-2025",
+    "title": "A House of Dynamite",
+    "filmYear": 2025,
+    "genre": null,
+    "templateId": "thriller",
+    "craftWeights": {
+      "writing": 0.2,
+      "direction": 0.25,
+      "performances": 0.1,
+      "visuals": 0.15,
+      "editingSound": 0.2,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 7.5,
+      "direction": 9.5,
+      "performances": 9,
+      "visuals": 6,
+      "editingSound": 8.5,
+      "ambition": 9.5
+    },
+    "absorption": 8.5,
+    "declaredAims": [
+      {
+        "aim": "tension",
+        "score": 10
+      },
+      {
+        "aim": "scares",
+        "score": 5
+      },
+      {
+        "aim": "atmosphere",
+        "score": 7.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "emotionalImpact",
+        "score": 7.5
+      },
+      {
+        "aim": "spectacle",
+        "score": 6.5
+      },
+      {
+        "aim": "ideas",
+        "score": 8
+      }
+    ],
+    "stayingPower": 8.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
