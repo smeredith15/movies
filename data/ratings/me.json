@@ -466,8 +466,8 @@
       "writing": 9.5,
       "direction": 7,
       "performances": 10,
-      "visuals": 7,
-      "editingSound": 6.5,
+      "visuals": 6,
+      "editingSound": 6,
       "ambition": 8
     },
     "absorption": 9.5,
@@ -502,8 +502,7 @@
       },
       "performances": {
         "supporting": 1,
-        "chemistry": 1,
-        "casting": 1
+        "chemistry": 1
       },
       "visuals": {
         "photography": 1
