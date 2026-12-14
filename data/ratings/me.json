@@ -622,7 +622,7 @@
     },
     "craftScores": {
       "writing": 6.5,
-      "direction": 4.5,
+      "direction": 5,
       "performances": 5.5,
       "visuals": 5.5,
       "editingSound": 4.5,
@@ -642,6 +642,7 @@
     "bonusAims": [],
     "stayingPower": 6,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
