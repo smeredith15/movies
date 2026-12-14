@@ -318,10 +318,12 @@ export default function run(R) {
     check('an unscored staying power is fine', R.validate({ ...ok, stayingPower: null }).length, 0);
     check('no declared aim is not', R.validate({ ...ok, declaredAims: [] }).length, 1);
     check('an aim cannot be in both lists', R.validate({ ...ok, bonusAims: [{ aim: 'ideas', score: 8 }] }).length, 1);
-    check('a review with no best thing is unfinished', R.validate({ ...ok, best: '  ' }).length, 1);
-    check('and so is one with nothing held back', R.validate({ ...ok, heldBack: '' }).length, 1);
-    check('a film seen is held to both', R.validate({ ...ok, best: '', heldBack: '' }).length, 2);
-    check('a ballpark from memory is not', R.validate({ ...ok, best: '', heldBack: '', fromMemory: true }).length, 0);
+    // Asked for, never enforced: a prompt you cannot get past stops being a
+    // discipline and starts being a toll, paid in whatever words clear it.
+    check('an empty best thing does not block a save', R.validate({ ...ok, best: '  ' }).length, 0);
+    check('nor does an empty held-back', R.validate({ ...ok, heldBack: '' }).length, 0);
+    check('nor both at once', R.validate({ ...ok, best: '', heldBack: '' }).length, 0);
+    check('and neither when absent altogether', R.validate({ ...ok, best: undefined, heldBack: undefined }).length, 0);
     check(
       'artistry cannot be read off two crafts',
       R.validate({ ...ok, craftNotInPlay: ['visuals', 'editingSound', 'ambition', 'direction'] }).length,
@@ -345,8 +347,7 @@ export default function run(R) {
     check('with the weights copied, not shared', b.craftWeights === R.templateById('comedy').craftWeights, false);
     check('the suggested aims are pre-declared', b.declaredAims.map((a) => a.aim).join(','), 'laughs,charm');
     check('staying power is not scored yet', b.stayingPower, null);
-    check('and a fresh one needs its two sentences', R.validate(b).length, 2);
-    check('which a memory pass is excused', R.validate({ ...b, fromMemory: true }).length, 0);
+    check('and the whole thing validates', R.validate(b).length, 0);
     check('nothing is marked to begin with', b.craftMarks, undefined);
   });
 }

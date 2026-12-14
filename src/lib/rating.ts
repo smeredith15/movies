@@ -321,8 +321,11 @@ export interface FilmRating {
    * lands, "the dialogue was good" sounds like nothing — so a reviewer
    * hunting for something precise to say drifts sour by default. Asking for
    * both every time, of every film, is the whole defence: naming why a cut
-   * landed is harder than naming why one did not, and not managing it means
-   * the review is unfinished rather than the film condemned.
+   * landed is harder than naming why one did not.
+   *
+   * Asked, never enforced. Neither blocks a save — a prompt you cannot get
+   * past stops being a discipline and starts being a toll, paid in whatever
+   * words clear it.
    */
   best?: string;
   heldBack?: string;
@@ -735,13 +738,6 @@ export function validate(r: FilmRating): string[] {
   }
 
   if ((r.declaredAims ?? []).length === 0) problems.push('Declare at least one aim.');
-
-  // Held to the full discipline only once you have actually watched it: a
-  // ballpark pass over an old log is allowed to be a ballpark, and says so.
-  if (!r.fromMemory) {
-    if (!(r.best ?? '').trim()) problems.push('Name the best thing in it — every film has one.');
-    if (!(r.heldBack ?? '').trim()) problems.push('Name what held it back — every film has one of those too.');
-  }
 
   const seen = new Set<AimKey>();
   for (const a of [...(r.declaredAims ?? []), ...(r.bonusAims ?? [])]) {
