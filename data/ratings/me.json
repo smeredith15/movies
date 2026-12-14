@@ -464,17 +464,17 @@
     },
     "craftScores": {
       "writing": 9.5,
-      "direction": 8.5,
+      "direction": 7,
       "performances": 10,
       "visuals": 7,
-      "editingSound": 7.5,
+      "editingSound": 6.5,
       "ambition": 8
     },
     "absorption": 9.5,
     "declaredAims": [
       {
         "aim": "emotionalImpact",
-        "score": 9
+        "score": 9.5
       },
       {
         "aim": "ideas",
@@ -490,7 +490,30 @@
     "stayingPower": 8.5,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
-    "fromMemory": true
+    "fromMemory": true,
+    "craftMarks": {
+      "writing": {
+        "premise": 1,
+        "dialogue": 1,
+        "characters": 1,
+        "ending": 1
+      },
+      "direction": {
+        "pacing": 1
+      },
+      "performances": {
+        "supporting": 1,
+        "chemistry": 1,
+        "casting": 1
+      },
+      "visuals": {
+        "photography": 1
+      },
+      "ambition": {
+        "originality": 1,
+        "risk": 1
+      }
+    }
   },
   {
     "id": "r_mxmoc2ew48w2y",
