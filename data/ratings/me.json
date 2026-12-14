@@ -86,5 +86,48 @@
     "stayingPower": 7,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14"
+  },
+  {
+    "id": "r_mxmnx4zrftct5",
+    "filmId": "a-big-bold-beautiful-journey-2025",
+    "title": "A Big Bold Beautiful Journey",
+    "filmYear": 2025,
+    "genre": null,
+    "templateId": "romance",
+    "craftWeights": {
+      "writing": 0.25,
+      "direction": 0.15,
+      "performances": 0.3,
+      "visuals": 0.1,
+      "editingSound": 0.1,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 5,
+      "direction": 6.5,
+      "performances": 7.5,
+      "visuals": 7.5,
+      "editingSound": 6.5,
+      "ambition": 7
+    },
+    "absorption": 4,
+    "declaredAims": [
+      {
+        "aim": "romance",
+        "score": 6.5
+      },
+      {
+        "aim": "emotionalImpact",
+        "score": 6.5
+      },
+      {
+        "aim": "charm",
+        "score": 7.5
+      }
+    ],
+    "bonusAims": [],
+    "stayingPower": 3.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
   }
 ]
