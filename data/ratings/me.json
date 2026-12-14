@@ -418,5 +418,50 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
+  },
+  {
+    "id": "r_mxmoalxv8yho5",
+    "filmId": "a-real-pain-2024",
+    "title": "A Real Pain",
+    "filmYear": 2024,
+    "genre": null,
+    "templateId": "drama",
+    "craftWeights": {
+      "writing": 0.3,
+      "direction": 0.15,
+      "performances": 0.3,
+      "visuals": 0.1,
+      "editingSound": 0.05,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 9.5,
+      "direction": 8.5,
+      "performances": 10,
+      "visuals": 7,
+      "editingSound": 7.5,
+      "ambition": 8
+    },
+    "absorption": 9.5,
+    "declaredAims": [
+      {
+        "aim": "emotionalImpact",
+        "score": 9
+      },
+      {
+        "aim": "ideas",
+        "score": 8.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "laughs",
+        "score": 7
+      }
+    ],
+    "stayingPower": 8.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": true
   }
 ]
