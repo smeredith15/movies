@@ -114,15 +114,15 @@
       "editingSound": 6.5,
       "ambition": 7
     },
-    "absorption": 4,
+    "absorption": 3.5,
     "declaredAims": [
       {
         "aim": "romance",
-        "score": 6.5
+        "score": 6
       },
       {
         "aim": "emotionalImpact",
-        "score": 6.5
+        "score": 5.5
       },
       {
         "aim": "charm",
