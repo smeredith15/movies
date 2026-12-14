@@ -966,5 +966,49 @@
     "stayingPower": 4,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14"
+  },
+  {
+    "id": "r_mxmprjseg5um9",
+    "filmId": "entourage-2015",
+    "title": "Entourage",
+    "filmYear": 2015,
+    "genre": null,
+    "templateId": "comedy",
+    "craftWeights": {
+      "writing": 0.25,
+      "direction": 0.15,
+      "performances": 0.25,
+      "visuals": 0.05,
+      "editingSound": 0.2,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 5.5,
+      "direction": 4.5,
+      "performances": 7,
+      "visuals": 3.5,
+      "editingSound": 5,
+      "ambition": 4.5
+    },
+    "absorption": 7,
+    "declaredAims": [
+      {
+        "aim": "laughs",
+        "score": 7
+      },
+      {
+        "aim": "charm",
+        "score": 7
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "atmosphere",
+        "score": 7.5
+      }
+    ],
+    "stayingPower": 6,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
   }
 ]
