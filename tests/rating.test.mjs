@@ -146,8 +146,13 @@ export default function run(R) {
     check('the floor is none', R.toScale(0, 'stars'), 0);
     check('typing on one scale stores one scale', R.fromScale(4.5, 'stars'), 90);
     check('and on the ten scale too', R.fromScale(7.8, 'ten'), 78);
-    check('half stars are drawn', R.stars(85), '★★★★⯨');
-    check('and empty ones', R.stars(40), '★★☆☆☆');
+    check('a half lands on the fifth star', R.starFills(85).join(','), '1,1,1,1,0.5');
+    check('four flat', R.starFills(80).join(','), '1,1,1,1,0');
+    check('two of five', R.starFills(40).join(','), '1,1,0,0,0');
+    check('all of them', R.starFills(100).join(','), '1,1,1,1,1');
+    check('none of them', R.starFills(0).join(','), '0,0,0,0,0');
+    check('a half on its own', R.starFills(10).join(','), '0.5,0,0,0,0');
+    check('and it always comes to five', R.starFills(63).length, 5);
   });
 
   // ---- overrides and the library -----------------------------------------

@@ -5,6 +5,7 @@ import { loadRatings } from '../lib/ratings';
 import { Picker } from './Picker';
 import { RatingForm } from './RatingForm';
 import { RatingPlot, type PlotMode } from './RatingPlot';
+import { Stars } from './Stars';
 import {
   DEFAULT_SHAPE,
   MIN_FILMS_FOR_PERCENTILES,
@@ -16,7 +17,6 @@ import {
   PEAK_MAX,
   PEAK_MIN,
   floorForATopAxis,
-  stars,
   type FilmRating,
   type OverallShape,
   type ScaleId,
@@ -302,7 +302,7 @@ export function Ratings({
                       A {d.artistry.toFixed(1)} · E {d.enjoyment.toFixed(1)}
                     </span>
                     <span className="r-overall">
-                      {scale === 'stars' ? stars(d.overall) : formatScore(d.overall, scale)}
+                      {scale === 'stars' ? <Stars score={d.overall} /> : formatScore(d.overall, scale)}
                     </span>
                   </button>
                 </li>
