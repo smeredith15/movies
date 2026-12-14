@@ -215,5 +215,53 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
+  },
+  {
+    "id": "r_mxmo470oa4pre",
+    "filmId": "a-family-affair-2024",
+    "title": "A Family Affair",
+    "filmYear": 2024,
+    "genre": null,
+    "templateId": "romance",
+    "craftWeights": {
+      "writing": 0.25,
+      "direction": 0.15,
+      "performances": 0.3,
+      "visuals": 0.1,
+      "editingSound": 0.1,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 5.5,
+      "direction": 5,
+      "performances": 6.5,
+      "visuals": 5,
+      "editingSound": 5,
+      "ambition": 6
+    },
+    "absorption": 6,
+    "declaredAims": [
+      {
+        "aim": "romance",
+        "score": 4.5
+      },
+      {
+        "aim": "emotionalImpact",
+        "score": 6.5
+      },
+      {
+        "aim": "charm",
+        "score": 5.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "tension",
+        "score": 7.5
+      }
+    ],
+    "stayingPower": 4,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
   }
 ]
