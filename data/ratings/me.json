@@ -67,7 +67,7 @@
       "direction": 8,
       "performances": 9,
       "visuals": 7.5,
-      "editingSound": 7,
+      "editingSound": 7.5,
       "ambition": 7.5
     },
     "absorption": 7.5,
@@ -81,9 +81,13 @@
       {
         "aim": "laughs",
         "score": 7
+      },
+      {
+        "aim": "spectacle",
+        "score": 8
       }
     ],
-    "stayingPower": 7,
+    "stayingPower": 8,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14"
   },
