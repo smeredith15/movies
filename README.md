@@ -397,10 +397,12 @@ is what it did for you. Keeping them apart is the point — a film can be admire
 and not enjoyed, and the system is built so it can be both on the record rather
 than averaging the disagreement away.
 
-Everything is scored 1–10 on a slider, half a point at a time. Ratings live in
-`data/ratings/me.json` and `data/ratings/her.json`, one file each: the scores
-rank against *your own* library, so mixing the two shelves would rank each of
-you against the other's taste.
+Everything is scored 1–10 on a slider, half a point at a time, and **a film's
+score is its own**: it comes off the 1–10 scale and nothing else, so rating a
+new film never moves a number you have already set. Ratings live in
+`data/ratings/me.json` and `data/ratings/her.json`, one file each, because the
+plot's ranked view places a film among *your own* library and mixing the two
+shelves would measure each of you against the other's taste.
 
 ### Artistry
 
@@ -474,13 +476,15 @@ Three consequences, all deliberate:
   raising one of your own scores can never lower the total. A test sweeps the
   whole square at three settings to prove it.
 
-There is no cliff anywhere: the steepest the score moves is **under one point
-per percentile**, at the edge of the plot, and half a point at the centre. A
-film at artistry 25 / enjoyment 100 scores 78.3, and at artistry 30 it scores
-78.7.
+There is no cliff anywhere: the steepest the score moves is **under one point**
+per point of axis, at the edge of the plot, and half that at the centre. A film
+at artistry 25 / enjoyment 100 scores 78.3, and at artistry 30 it scores 78.7.
 
-Under ten rated films there is nothing to rank against, so the score is read
-straight off the 1–10 scale and the tab says so.
+Nothing is ranked or renormalised. Two films with the same six craft scores and
+the same enjoyment get the same overall, today and after another hundred films.
+The cost of that is that the 1–10 scale only means what you make it mean, which
+is what the calibration-drift warning is for: once there are ten ratings, the
+tab watches your averages and says so if they creep up.
 
 ### Overriding a number
 
@@ -493,10 +497,13 @@ anybody else.
 ### The plot
 
 Artistry across, enjoyment up, one mark per rating, with the four quadrants
-labelled. **Ranked** plots percentiles, **Raw** plots the 1–10 scores against the
-library median. The dashed lines are the real overall-score contours, solved
-rather than sketched, and they are hidden in the view the score was not computed
-in rather than drawn as decoration. They bow away from the corners rather than
+labelled. **Scores** plots the 1–10 scores against the library median and is the
+default, with the crosshair fixed at 5.5 — the middle of the scale, and where
+the overall score comes out at 50 — so the quadrants mean the same thing on the
+first film as on the hundredth. **Ranked** plots percentiles, which place each
+film among the rest without affecting what it scored. The dashed lines are the real overall-score
+contours, solved rather than sketched, so they appear only on Scores — the view
+the score is actually computed in — rather than being drawn as decoration. They bow away from the corners rather than
 running straight, which is the peak weighting made visible — and the 50 line
 simply stops once one axis alone is enough to carry a film past it.
 

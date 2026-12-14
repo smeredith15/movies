@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   contour,
   formatScore,
-  median,
   topGenres,
   type Derived,
   type FilmRating,
@@ -70,7 +69,6 @@ export function RatingPlot({
   const [hover, setHover] = useState<string | null>(null);
 
   const genres = useMemo(() => topGenres(ratings, GENRE_HUES.length), [ratings]);
-  const basis = derived.values().next().value?.basis ?? 'absolute';
 
   const { points, xMid, yMid, lo, hi } = useMemo(() => {
     const pts: Point[] = [];
@@ -100,17 +98,20 @@ export function RatingPlot({
       points: pts,
       lo: range.lo,
       hi: range.hi,
-      xMid: mode === 'percentile' ? 50 : median(pts.map((p) => p.x)),
-      yMid: mode === 'percentile' ? 50 : median(pts.map((p) => p.y)),
+      // 5.5 rather than the library median: it is the middle of the scale the
+      // score is worked out on, so the quadrants mean the same thing on the
+      // first film as on the hundredth, and the crosshair is where 50 falls.
+      xMid: mode === 'percentile' ? 50 : 5.5,
+      yMid: mode === 'percentile' ? 50 : 5.5,
     };
   }, [ratings, derived, genres, mode]);
 
   const sx = (v: number) => BOX.pad + ((v - lo) / (hi - lo)) * (BOX.w - 2 * BOX.pad);
   const sy = (v: number) => BOX.h - BOX.pad - ((v - lo) / (hi - lo)) * (BOX.h - 2 * BOX.pad);
 
-  // A band line is only the truth when the plot is in the space the overall
-  // score was computed in; otherwise it would be decoration.
-  const showBands = (mode === 'percentile') === (basis === 'percentile');
+  // Bands are the overall score's contours, and the score is worked out on
+  // the 1–10 scale, so they are only the truth in that view.
+  const showBands = mode === 'raw';
   const toAxisX = (u: number) => (mode === 'percentile' ? 50 + u * 50 : 5.5 + u * 4.5);
 
   const bands = useMemo(() => {
@@ -153,9 +154,9 @@ export function RatingPlot({
           <span className="sub">{points.length} rated</span>
         </h2>
         <div className="seg">
-          {(['percentile', 'raw'] as PlotMode[]).map((m) => (
+          {(['raw', 'percentile'] as PlotMode[]).map((m) => (
             <button key={m} aria-selected={mode === m} onClick={() => onModeChange(m)}>
-              {m === 'percentile' ? 'Ranked' : 'Raw'}
+              {m === 'percentile' ? 'Ranked' : 'Scores'}
             </button>
           ))}
         </div>
@@ -202,10 +203,10 @@ export function RatingPlot({
           })}
 
           <text x={BOX.w / 2} y={BOX.h - 8} className="plot-axis" textAnchor="middle">
-            Artistry {mode === 'percentile' ? '(rank)' : '(1–10)'} →
+            Artistry {mode === 'percentile' ? '(rank in your library)' : '(1–10)'} →
           </text>
           <text x={12} y={BOX.h / 2} className="plot-axis" textAnchor="middle" transform={`rotate(-90 12 ${BOX.h / 2})`}>
-            Enjoyment {mode === 'percentile' ? '(rank)' : '(1–10)'} →
+            Enjoyment {mode === 'percentile' ? '(rank in your library)' : '(1–10)'} →
           </text>
         </svg>
 
@@ -240,8 +241,8 @@ export function RatingPlot({
 
       {!showBands && (
         <p className="small muted" style={{ marginBottom: 0 }}>
-          Band lines are hidden in this view: the overall score is worked out in the other one, so
-          drawing them here would be decoration rather than the real contours.
+          Band lines are hidden here: this view ranks films against each other, while the overall
+          score is worked out on the 1–10 scale. Switch to Scores to see the real contours.
         </p>
       )}
     </div>

@@ -175,7 +175,8 @@ export interface FilmRating {
 
 export const SCORE_MIN = 1;
 export const SCORE_MAX = 10;
-export const MIN_FILMS_FOR_PERCENTILES = 10;
+/** Below this, a creeping average is just a small sample, not a habit. */
+export const MIN_FILMS_FOR_DRIFT = 10;
 export const DRIFT_THRESHOLD = 7;
 export const K = 1;
 export const ENJOY_W = { absorption: 0.25, payoff: 0.5, stayingPower: 0.25 };
@@ -413,13 +414,12 @@ export interface Derived {
   artistryOverridden: boolean;
   enjoymentOverridden: boolean;
   provisional: boolean;
-  artistryPercentile: number | null;
-  enjoymentPercentile: number | null;
+  /** Where this film sits in your library. Shown on the plot; never scored. */
+  artistryPercentile: number;
+  enjoymentPercentile: number;
   overallCalculated: number;
   overall: number;
   overallOverridden: boolean;
-  /** Whether the overall was ranked against the library or read off the raw scale. */
-  basis: 'percentile' | 'absolute';
 }
 
 const clampScore = (x: number) => Math.max(SCORE_MIN, Math.min(SCORE_MAX, x));
@@ -451,10 +451,10 @@ export function axesFor(r: FilmRating): {
 /**
  * Every rating's derived numbers, keyed by rating id.
  *
- * Done for the whole library at once because the overall score is a ranking:
- * where a film lands depends on what else you have rated. An overridden axis
- * is the one that ranks, since an override is your considered answer for that
- * axis — but an overridden *overall* changes nothing for anyone else.
+ * A film's score is its own: the axes come off the 1–10 scale, so what you
+ * give one film never moves another. Percentiles are still worked out, and
+ * those do depend on the library, but they are only for showing where a film
+ * sits among the rest — they do not touch the score.
  */
 export function deriveAll(
   ratings: FilmRating[],
@@ -463,15 +463,11 @@ export function deriveAll(
   const axes = ratings.map((r) => ({ r, ...axesFor(r) }));
   const allArtistry = axes.map((a) => a.artistry);
   const allEnjoyment = axes.map((a) => a.enjoyment);
-  const ranked = ratings.length >= MIN_FILMS_FOR_PERCENTILES;
 
   const out = new Map<string, Derived>();
   for (const a of axes) {
-    const ap = ranked ? percentile(a.artistry, allArtistry) : null;
-    const ep = ranked ? percentile(a.enjoyment, allEnjoyment) : null;
-
-    const u = ranked ? axisFromPercentile(ap as number) : axisFromRaw(a.artistry);
-    const v = ranked ? axisFromPercentile(ep as number) : axisFromRaw(a.enjoyment);
+    const u = axisFromRaw(a.artistry);
+    const v = axisFromRaw(a.enjoyment);
     const overallCalculated = overallFromAxes(u, v, shape);
 
     out.set(a.r.id, {
@@ -484,12 +480,11 @@ export function deriveAll(
       artistryOverridden: a.r.artistryOverride != null,
       enjoymentOverridden: a.r.enjoymentOverride != null,
       provisional: a.provisional,
-      artistryPercentile: ap,
-      enjoymentPercentile: ep,
+      artistryPercentile: percentile(a.artistry, allArtistry),
+      enjoymentPercentile: percentile(a.enjoyment, allEnjoyment),
       overallCalculated,
       overall: a.r.overallOverride ?? overallCalculated,
       overallOverridden: a.r.overallOverride != null,
-      basis: ranked ? 'percentile' : 'absolute',
     });
   }
   return out;
@@ -497,7 +492,7 @@ export function deriveAll(
 
 /** Whether the library's raw scores have drifted up and want recalibrating. */
 export function driftCheck(ratings: FilmRating[]): { drifting: boolean; artistry: number; enjoyment: number } {
-  if (ratings.length < MIN_FILMS_FOR_PERCENTILES) {
+  if (ratings.length < MIN_FILMS_FOR_DRIFT) {
     return { drifting: false, artistry: 0, enjoyment: 0 };
   }
   const axes = ratings.map(axesFor);

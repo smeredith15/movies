@@ -8,7 +8,6 @@ import { RatingPlot, type PlotMode } from './RatingPlot';
 import { Stars } from './Stars';
 import {
   DEFAULT_SHAPE,
-  MIN_FILMS_FOR_PERCENTILES,
   SCALES,
   blankRating,
   deriveAll,
@@ -75,7 +74,7 @@ export function Ratings({
   const [draft, setDraft] = useState<FilmRating | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [scale, setScale] = useState<ScaleId>(readScale);
-  const [mode, setMode] = useState<PlotMode>('percentile');
+  const [mode, setMode] = useState<PlotMode>('raw');
   const [showShape, setShowShape] = useState(false);
   const genreCache = useRef(new Map<number, Map<string, { genre: string | null; year: number | null }>>());
 
@@ -208,18 +207,12 @@ export function Ratings({
           </div>
         )}
 
-        {list.length < MIN_FILMS_FOR_PERCENTILES && list.length > 0 && (
-          <div className="banner warn" style={{ marginTop: 10, marginBottom: 0 }}>
-            {MIN_FILMS_FOR_PERCENTILES - list.length} more{' '}
-            {MIN_FILMS_FOR_PERCENTILES - list.length === 1 ? 'film' : 'films'} and these start ranking against
-            each other. Until then the overall score is read straight off the 1–10 scale.
-          </div>
-        )}
 
         {drift.drifting && (
           <div className="banner warn" style={{ marginTop: 10, marginBottom: 0 }}>
             Your averages are running high — artistry {drift.artistry.toFixed(1)}, enjoyment{' '}
-            {drift.enjoyment.toFixed(1)}. Worth checking a recent score against a film you know is a 5.
+            {drift.enjoyment.toFixed(1)}. Nothing rescales for you, so the 1–10 scale only means what
+            you make it mean. Worth checking a recent score against a film you know is a 5.
           </div>
         )}
 
