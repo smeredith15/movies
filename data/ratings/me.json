@@ -878,5 +878,54 @@
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
+  },
+  {
+    "id": "r_mxmpmbzxtwjbx",
+    "filmId": "timeline-2003",
+    "title": "Timeline",
+    "filmYear": 2003,
+    "genre": null,
+    "templateId": "action",
+    "craftWeights": {
+      "writing": 0.1,
+      "direction": 0.2,
+      "performances": 0.1,
+      "visuals": 0.25,
+      "editingSound": 0.25,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 3,
+      "direction": 3.5,
+      "performances": 5.5,
+      "visuals": 6.5,
+      "editingSound": 5,
+      "ambition": 7
+    },
+    "absorption": 5.5,
+    "declaredAims": [
+      {
+        "aim": "spectacle",
+        "score": 6
+      },
+      {
+        "aim": "tension",
+        "score": 5.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "emotionalImpact",
+        "score": 3.5
+      },
+      {
+        "aim": "romance",
+        "score": 1.5
+      }
+    ],
+    "stayingPower": 4.5,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14",
+    "fromMemory": false
   }
 ]
