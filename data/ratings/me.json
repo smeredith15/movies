@@ -995,10 +995,10 @@
       "ambition": 0.1
     },
     "craftScores": {
-      "writing": 6,
+      "writing": 5.5,
       "direction": 6,
       "performances": 5.5,
-      "visuals": 6,
+      "visuals": 4.5,
       "editingSound": 5.5,
       "ambition": 6.5
     },
@@ -1016,7 +1016,17 @@
     "bonusAims": [],
     "stayingPower": 4,
     "ratedAt": "2026-12-14",
-    "stayingPowerRatedAt": "2026-12-14"
+    "stayingPowerRatedAt": "2026-12-14",
+    "craftMarks": {
+      "writing": {
+        "premise": 1,
+        "structure": 1
+      },
+      "visuals": {
+        "design": 1,
+        "effects": -1
+      }
+    }
   },
   {
     "id": "r_mxmprjseg5um9",
