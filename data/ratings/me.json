@@ -46,5 +46,45 @@
     "stayingPower": 9,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14"
+  },
+  {
+    "id": "r_mxmn0pgokwov0",
+    "filmId": "good-luck-have-fun-don-t-die-2026",
+    "title": "Good Luck, Have Fun, Don't Die",
+    "filmYear": 2026,
+    "genre": "Science Fiction",
+    "templateId": "balanced",
+    "craftWeights": {
+      "writing": 0.18,
+      "direction": 0.18,
+      "performances": 0.18,
+      "visuals": 0.18,
+      "editingSound": 0.18,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 7,
+      "direction": 8,
+      "performances": 8,
+      "visuals": 7.5,
+      "editingSound": 7,
+      "ambition": 8
+    },
+    "absorption": 7.5,
+    "declaredAims": [
+      {
+        "aim": "ideas",
+        "score": 7.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "laughs",
+        "score": 6
+      }
+    ],
+    "stayingPower": 7,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
   }
 ]
