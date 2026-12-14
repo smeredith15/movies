@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "r_mxmjkzwo3smuv",
+    "filmId": "wild-horse-nine-2026",
+    "title": "Wild Horse Nine",
+    "filmYear": 2026,
+    "genre": "Comedy",
+    "templateId": "balanced",
+    "craftWeights": {
+      "writing": 0.18,
+      "direction": 0.18,
+      "performances": 0.18,
+      "visuals": 0.18,
+      "editingSound": 0.18,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 9.5,
+      "direction": 9,
+      "performances": 10,
+      "visuals": 9.5,
+      "editingSound": 8.5,
+      "ambition": 7.5
+    },
+    "absorption": 8.5,
+    "declaredAims": [
+      {
+        "aim": "ideas",
+        "score": 8
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "laughs",
+        "score": 8
+      },
+      {
+        "aim": "emotionalImpact",
+        "score": 8.5
+      },
+      {
+        "aim": "atmosphere",
+        "score": 8
+      }
+    ],
+    "stayingPower": 9,
+    "ratedAt": "2026-12-14",
+    "stayingPowerRatedAt": "2026-12-14"
+  }
+]
