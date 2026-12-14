@@ -493,7 +493,6 @@
     "fromMemory": true,
     "craftMarks": {
       "writing": {
-        "premise": 1,
         "dialogue": 1,
         "characters": 1,
         "ending": 1
@@ -508,10 +507,6 @@
       },
       "visuals": {
         "photography": 1
-      },
-      "ambition": {
-        "originality": 1,
-        "risk": 1
       }
     }
   },
