@@ -64,11 +64,11 @@
     },
     "craftScores": {
       "writing": 7,
-      "direction": 8,
+      "direction": 7.5,
       "performances": 8,
       "visuals": 7.5,
       "editingSound": 7,
-      "ambition": 8
+      "ambition": 7.5
     },
     "absorption": 7.5,
     "declaredAims": [
@@ -80,7 +80,7 @@
     "bonusAims": [
       {
         "aim": "laughs",
-        "score": 6
+        "score": 7
       }
     ],
     "stayingPower": 7,
