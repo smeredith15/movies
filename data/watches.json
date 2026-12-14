@@ -2136,5 +2136,14 @@
     "venue": "theater",
     "picker": "joint",
     "consumesTurn": false
+  },
+  {
+    "id": "w_mxmm04fp1qtjw",
+    "date": "2026-12-14",
+    "title": "Good Luck, Have Fun, Don't Die",
+    "movieId": "good-luck-have-fun-don-t-die-2026",
+    "venue": "home",
+    "picker": "me",
+    "consumesTurn": true
   }
 ]
