@@ -236,12 +236,12 @@
       "ambition": 0.1
     },
     "craftScores": {
-      "writing": 5.5,
+      "writing": 4.5,
       "direction": 5,
       "performances": 6.5,
       "visuals": 5,
       "editingSound": 5,
-      "ambition": 6
+      "ambition": 4.5
     },
     "absorption": 6,
     "declaredAims": [
@@ -251,7 +251,7 @@
       },
       {
         "aim": "emotionalImpact",
-        "score": 6.5
+        "score": 6
       },
       {
         "aim": "charm",
@@ -261,10 +261,10 @@
     "bonusAims": [
       {
         "aim": "tension",
-        "score": 7.5
+        "score": 7
       }
     ],
-    "stayingPower": 4,
+    "stayingPower": 3,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "fromMemory": true
