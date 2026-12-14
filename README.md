@@ -437,15 +437,15 @@ scores will spread upward on their own.
 dialogue, structure, character work, ending and a line that stuck, under
 writing; staging, camera, tone, pacing and a shot that stuck, under direction;
 and so on. Each is unmarked by default and can be set a strength (▲) or a
-weakness (▼). They exist as much to teach the eye as to move the number: a
-craft you cannot yet read gets items concrete enough to watch for next time.
+weakness (▼). They exist as much to teach the eye as to move the number, so
+every one comes with a line explaining what it means, collapsed under **What to
+look for** — a craft you cannot yet read gets items concrete enough to watch
+for next time.
 
-Each craft carries a **What to look for** list spelling out what each item
-means, because the point of the ones you cannot read yet is to tell you what to
-watch for next time. Sub-item keys are stored in the ratings files, so a test
-pins the list: adding to it is fine, but renaming a key would quietly drop a
-mark and move a score that was already settled, and the test makes that a
-deliberate act rather than an accident.
+The keys are stored in the ratings files, so a test pins the list. Adding to it
+is fine; renaming a key would quietly drop a mark and move a score that was
+already settled, and the test makes that a deliberate act rather than an
+accident.
 
 Unmarked means *not in play or unremarkable*, which solves the twist problem
 for free — a film without a twist is simply never marked on one, exactly as a
