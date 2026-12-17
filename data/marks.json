@@ -498,5 +498,15 @@
     "wantToSee": 6,
     "at": "2026-11-23T19:37:00.464Z",
     "by": "Scotty"
+  },
+  "behemoth-2026": {
+    "wantToSee": 7,
+    "at": "2026-12-17T13:36:01.293Z",
+    "by": "Scotty"
+  },
+  "artificial-2026": {
+    "wantToSee": 8,
+    "at": "2026-12-17T13:36:01.293Z",
+    "by": "Scotty"
   }
 }
