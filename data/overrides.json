@@ -33,5 +33,12 @@
     "tmdbId": 1241052,
     "at": "2026-11-23T19:32:06.204Z",
     "by": "me"
+  },
+  {
+    "movieId": "artificial-2026",
+    "eligibilityYear": 2026,
+    "tmdbId": 1492198,
+    "at": "2026-12-17T13:36:15.805Z",
+    "by": "me"
   }
 ]
