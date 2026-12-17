@@ -4581,8 +4581,8 @@
     "title": "Artificial",
     "kind": "theatrical",
     "festivalDate": "2026-10-05",
-    "usLimitedDate": "2026-12-25",
-    "usTheatricalDate": null,
+    "usLimitedDate": "2026-12-15",
+    "usTheatricalDate": "2027-01-08",
     "homeDate": null,
     "isForeignLanguage": false,
     "isDocumentary": false,
@@ -4604,10 +4604,12 @@
       },
       {
         "name": "Jason Schwartzman",
+        "character": "Zeke",
         "order": 2
       },
       {
         "name": "Cooper Koch",
+        "character": "Patrick",
         "order": 3
       },
       {
@@ -4622,34 +4624,42 @@
       },
       {
         "name": "Billie Lourd",
+        "character": "Helen Toner",
         "order": 6
       },
       {
         "name": "Zosia Mamet",
+        "character": "Tasha McCauley",
         "order": 7
       },
       {
         "name": "Chris O'Dowd",
+        "character": "John",
         "order": 8
       },
       {
         "name": "Will Angus",
+        "character": "Dario Amodei",
         "order": 9
       },
       {
         "name": "Thaddea Graham",
+        "character": "Alyssa",
         "order": 10
       },
       {
         "name": "Nicholas Hamilton",
+        "character": "Ollie",
         "order": 11
       },
       {
         "name": "Angus Imrie",
+        "character": "Adam D’Angelo",
         "order": 12
       },
       {
         "name": "Will Price",
+        "character": "Sam Teller",
         "order": 13
       },
       {
@@ -4675,32 +4685,39 @@
         "name": "Matte Kranz",
         "character": "Jakub Pachocki",
         "order": 18
+      },
+      {
+        "name": "Luca Guadagnino",
+        "character": "Straight Cameraman #1 (uncredited)",
+        "order": 19
       }
     ],
     "imdbId": "tt37171180",
     "tmdbId": 1492198,
     "seen": false,
     "owned": false,
-    "overview": "Described as a comedic drama set in the world of artificial intelligence, around the period at OpenAI in 2023 that saw CEO Sam Altman fired and rehired in a matter of days.",
+    "overview": "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This controversial decision would lead to immense backlash, ultimately resulting in Altman's return five days later.",
     "genres": [
+      "History",
+      "Drama",
       "Comedy",
-      "Drama"
+      "Thriller"
     ],
     "tmdbVerified": true,
-    "tmdbNote": "Matched \"Artificial\" (2026) on TMDB.",
+    "tmdbNote": "TMDB id 1492198 set by hand.",
     "wantToSee": null,
     "onFrozenBallot": false,
     "sources": [
       "https://www.firstshowing.net/schedule2026/"
     ],
     "computedYear": 2026,
-    "confidence": "low",
+    "confidence": "medium",
     "evidence": [
-      "Opened limited 2026-12-25 and has not expanded yet. Whether it counts for 2026 or 2027 depends on it reaching wide release or home before the 2026 Oscars on 2027-03-14 — needs checking."
+      "Opened limited 2026-12-15 (2026) and expanded 2027-01-08, before the 2026 Oscars on 2027-03-14 — counts as 2026."
     ],
-    "needsReview": true,
+    "needsReview": false,
     "manual": false,
-    "detailsUpdated": "2026-09-21T22:40:22.465Z"
+    "detailsUpdated": "2026-12-17T13:36:46.618Z"
   },
   {
     "id": "ask-e-jean-2026",
