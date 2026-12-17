@@ -84247,5 +84247,143 @@
       }
     ],
     "detailsUpdated": "2026-12-12T04:19:33.010Z"
+  },
+  {
+    "id": "tmdb-1518204-2026",
+    "title": "Allen",
+    "kind": "theatrical",
+    "festivalDate": null,
+    "usLimitedDate": null,
+    "usTheatricalDate": null,
+    "homeDate": "2026-11-12",
+    "isForeignLanguage": false,
+    "isDocumentary": false,
+    "hadUSTheatricalRelease": false,
+    "services": [],
+    "poster": null,
+    "sources": [
+      "added by hand"
+    ],
+    "tmdbId": 1518204,
+    "computedYear": 2026,
+    "confidence": "high",
+    "evidence": [
+      "Available in the US on 2026-11-12."
+    ],
+    "needsReview": false,
+    "manual": true,
+    "tmdbVerified": true,
+    "tmdbNote": "TMDB id 1518204 set by hand.",
+    "titleWas": "TMDB 1518204",
+    "imdbId": "tt37675123",
+    "overview": "20 years after his encounter with an alien, Petey never moved on. Now his old friend has returned, and the reason why is complicated — and unexpected.",
+    "genres": [
+      "Science Fiction",
+      "Adventure",
+      "Comedy"
+    ],
+    "cast": [
+      {
+        "name": "T.J. Power",
+        "character": "Petey",
+        "order": 0
+      },
+      {
+        "name": "Charlotte Nicdao",
+        "character": "Carly",
+        "order": 1
+      },
+      {
+        "name": "Josh Helman",
+        "character": "Jaden",
+        "order": 2
+      },
+      {
+        "name": "Emily Barclay",
+        "character": "Sarah",
+        "order": 3
+      },
+      {
+        "name": "Benedict Hardie",
+        "character": "Rory",
+        "order": 4
+      },
+      {
+        "name": "Elijah Tamati",
+        "character": "Cameron",
+        "order": 5
+      },
+      {
+        "name": "Edward A O'Sullivan",
+        "character": "Young Petey",
+        "order": 6
+      },
+      {
+        "name": "Caitlin Niemotko",
+        "character": "Young Carly",
+        "order": 7
+      },
+      {
+        "name": "Tommy Broadmore",
+        "character": "Young Jaden",
+        "order": 8
+      },
+      {
+        "name": "Kelly Butler",
+        "character": "Gaye",
+        "order": 9
+      },
+      {
+        "name": "Mark Doggett",
+        "character": "Chief Fireman",
+        "order": 10
+      },
+      {
+        "name": "Christopher Sommers",
+        "character": "Deputy Officer Gary Foots",
+        "order": 11
+      },
+      {
+        "name": "Kaipo Heke",
+        "character": "Nahuel",
+        "order": 12
+      },
+      {
+        "name": "Chaydon Jay",
+        "character": "Roy",
+        "order": 13
+      },
+      {
+        "name": "Steven Bonutto",
+        "character": "Dr. Summers",
+        "order": 14
+      },
+      {
+        "name": "Connor Clarke",
+        "character": "Fairy Floss Vendor",
+        "order": 15
+      },
+      {
+        "name": "Perry Mooney",
+        "character": "Deputy Officer #2",
+        "order": 16
+      },
+      {
+        "name": "Daniel Tuiara",
+        "character": "Deputy Officer #3",
+        "order": 17
+      },
+      {
+        "name": "Josephine Flynn",
+        "character": "Deputy Officer #4",
+        "order": 18
+      },
+      {
+        "name": "Kaz Bowen",
+        "character": "Tourist Mother",
+        "order": 19
+      }
+    ],
+    "detailsUpdated": "2026-12-17T14:07:51.728Z"
   }
 ]
