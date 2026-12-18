@@ -1114,15 +1114,15 @@
     "genre": "Comedy",
     "templateId": "thriller",
     "craftWeights": {
-      "writing": 0.26086956521739124,
-      "direction": 0.13043478260869562,
-      "performances": 0.21739130434782605,
-      "visuals": 0.13043478260869562,
-      "editingSound": 0.17391304347826086,
-      "ambition": 0.08695652173913043
+      "writing": 0.28169014084507044,
+      "direction": 0.14084507042253522,
+      "performances": 0.23474178403755872,
+      "visuals": 0.14084507042253522,
+      "editingSound": 0.10798122065727703,
+      "ambition": 0.0938967136150235
     },
     "craftScores": {
-      "writing": 5.5,
+      "writing": 6.5,
       "direction": 5.5,
       "performances": 7,
       "visuals": 4.5,
@@ -1162,9 +1162,6 @@
       "performances": {
         "lead": 1,
         "supporting": 1
-      },
-      "editingSound": {
-        "rhythm": -1
       }
     }
   }
