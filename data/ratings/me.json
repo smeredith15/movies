@@ -15,14 +15,14 @@
       "ambition": 0.1
     },
     "craftScores": {
-      "writing": 9.5,
-      "direction": 7.5,
+      "writing": 10,
+      "direction": 8,
       "performances": 10,
-      "visuals": 9,
+      "visuals": 9.5,
       "editingSound": 6.5,
       "ambition": 8
     },
-    "absorption": 9,
+    "absorption": 9.5,
     "declaredAims": [
       {
         "aim": "ideas",
@@ -67,7 +67,8 @@
       },
       "ambition": {
         "originality": 1,
-        "risk": 1
+        "risk": 1,
+        "earned": 1
       }
     }
   },
