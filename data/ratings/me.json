@@ -1124,7 +1124,7 @@
     "craftScores": {
       "writing": 6.5,
       "direction": 5.5,
-      "performances": 7,
+      "performances": 7.5,
       "visuals": 4.5,
       "editingSound": 5,
       "ambition": 7
@@ -1133,7 +1133,7 @@
     "declaredAims": [
       {
         "aim": "tension",
-        "score": 6.5
+        "score": 7
       },
       {
         "aim": "atmosphere",
@@ -1162,6 +1162,9 @@
       "performances": {
         "lead": 1,
         "supporting": 1
+      },
+      "ambition": {
+        "originality": 1
       }
     }
   }
