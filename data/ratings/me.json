@@ -7,12 +7,12 @@
     "genre": "Comedy",
     "templateId": "balanced",
     "craftWeights": {
-      "writing": 0.18,
-      "direction": 0.18,
-      "performances": 0.18,
-      "visuals": 0.18,
-      "editingSound": 0.18,
-      "ambition": 0.1
+      "writing": 0.16666666666666669,
+      "direction": 0.16666666666666669,
+      "performances": 0.16666666666666669,
+      "visuals": 0.16666666666666669,
+      "editingSound": 0.16666666666666669,
+      "ambition": 0.16666666666666669
     },
     "craftScores": {
       "writing": 10,
@@ -20,7 +20,7 @@
       "performances": 10,
       "visuals": 9.5,
       "editingSound": 7.5,
-      "ambition": 8
+      "ambition": 8.5
     },
     "absorption": 9.5,
     "declaredAims": [
