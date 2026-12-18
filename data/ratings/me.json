@@ -19,7 +19,7 @@
       "direction": 8.5,
       "performances": 10,
       "visuals": 9.5,
-      "editingSound": 6.5,
+      "editingSound": 7.5,
       "ambition": 8
     },
     "absorption": 9.5,
@@ -32,18 +32,18 @@
     "bonusAims": [
       {
         "aim": "laughs",
-        "score": 8
+        "score": 7.5
       },
       {
         "aim": "emotionalImpact",
-        "score": 8.5
+        "score": 9.5
       },
       {
         "aim": "atmosphere",
-        "score": 8.5
+        "score": 9
       }
     ],
-    "stayingPower": 9,
+    "stayingPower": 9.5,
     "ratedAt": "2026-12-14",
     "stayingPowerRatedAt": "2026-12-14",
     "craftMarks": {
@@ -70,6 +70,9 @@
         "originality": 1,
         "risk": 1,
         "earned": 1
+      },
+      "editingSound": {
+        "rhythm": 1
       }
     }
   },
