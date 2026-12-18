@@ -16,7 +16,7 @@
     },
     "craftScores": {
       "writing": 10,
-      "direction": 8,
+      "direction": 8.5,
       "performances": 10,
       "visuals": 9.5,
       "editingSound": 6.5,
@@ -56,7 +56,8 @@
       "direction": {
         "camera": 1,
         "shot": 1,
-        "tone": 1
+        "tone": 1,
+        "pacing": 1
       },
       "performances": {
         "lead": 1,
