@@ -1114,12 +1114,12 @@
     "genre": "Comedy",
     "templateId": "thriller",
     "craftWeights": {
-      "writing": 0.2,
-      "direction": 0.25,
-      "performances": 0.1,
-      "visuals": 0.15,
-      "editingSound": 0.2,
-      "ambition": 0.1
+      "writing": 0.26086956521739124,
+      "direction": 0.13043478260869562,
+      "performances": 0.21739130434782605,
+      "visuals": 0.13043478260869562,
+      "editingSound": 0.17391304347826086,
+      "ambition": 0.08695652173913043
     },
     "craftScores": {
       "writing": 5.5,
