@@ -1250,12 +1250,12 @@
     "genre": "Science Fiction",
     "templateId": "action",
     "craftWeights": {
-      "writing": 0.1,
-      "direction": 0.2,
-      "performances": 0.1,
-      "visuals": 0.25,
-      "editingSound": 0.25,
-      "ambition": 0.1
+      "writing": 0.23809523809523808,
+      "direction": 0.19047619047619047,
+      "performances": 0.09523809523809523,
+      "visuals": 0.23809523809523808,
+      "editingSound": 0.14285714285714285,
+      "ambition": 0.09523809523809523
     },
     "craftScores": {
       "writing": 6,
