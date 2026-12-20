@@ -2154,5 +2154,14 @@
     "venue": "home",
     "picker": "me",
     "consumesTurn": true
+  },
+  {
+    "id": "w_mxwg7hic4rgr4",
+    "date": "2026-12-20",
+    "title": "Avengers: Doomsday",
+    "movieId": "avengers-doomsday-2026",
+    "venue": "theater",
+    "picker": "joint",
+    "consumesTurn": false
   }
 ]
