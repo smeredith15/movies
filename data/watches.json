@@ -2163,5 +2163,14 @@
     "venue": "theater",
     "picker": "joint",
     "consumesTurn": false
+  },
+  {
+    "id": "w_mxwoinlj5r29b",
+    "date": "2026-12-21",
+    "title": "Sense and Sensibility",
+    "movieId": "sense-and-sensibility-2026",
+    "venue": "home",
+    "picker": "her",
+    "consumesTurn": true
   }
 ]
