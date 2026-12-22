@@ -1309,5 +1309,54 @@
         "effects": 1
       }
     }
+  },
+  {
+    "id": "r_mxy1eugy2uqto",
+    "filmId": "sense-and-sensibility-2026",
+    "title": "Sense and Sensibility",
+    "filmYear": 2026,
+    "genre": "Drama",
+    "templateId": "drama",
+    "craftWeights": {
+      "writing": 0.3,
+      "direction": 0.15,
+      "performances": 0.3,
+      "visuals": 0.1,
+      "editingSound": 0.05,
+      "ambition": 0.1
+    },
+    "craftScores": {
+      "writing": 6.5,
+      "direction": 7.5,
+      "performances": 7.5,
+      "visuals": 4,
+      "editingSound": 5,
+      "ambition": 6.5
+    },
+    "absorption": 5,
+    "declaredAims": [
+      {
+        "aim": "emotionalImpact",
+        "score": 8
+      },
+      {
+        "aim": "romance",
+        "score": 8.5
+      }
+    ],
+    "bonusAims": [
+      {
+        "aim": "atmosphere",
+        "score": 7.5
+      }
+    ],
+    "stayingPower": 5,
+    "ratedAt": "2026-12-22",
+    "stayingPowerRatedAt": "2026-12-22",
+    "craftMarks": {
+      "writing": {
+        "structure": 1
+      }
+    }
   }
 ]
