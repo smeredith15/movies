@@ -41,6 +41,35 @@ export function clearDraft(key: string) {
 }
 
 /**
+ * The name a ballot's local copy is filed under.
+ *
+ * The `v2` is a deliberate break. An earlier build could write one year's
+ * entries under another year's name while the year selector was changing, and
+ * once written such a draft is indistinguishable from real unsaved work — so it
+ * went on hiding a saved ballot behind an empty one on every refresh. Changing
+ * the name retires every draft that build left behind instead of trusting them.
+ */
+export const ballotDraftKey = (year: number, person: string) =>
+  `movies.ballot.v2.${year}.${person}`;
+
+/** Forget the ballot drafts written under the old, mis-keyable name. */
+export function purgeLegacyBallotDrafts() {
+  try {
+    // Collected first: removing while walking by index shifts the ones after it.
+    const stale: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('movies.ballot.') && !key.startsWith('movies.ballot.v2.')) {
+        stale.push(key);
+      }
+    }
+    for (const key of stale) localStorage.removeItem(key);
+  } catch {
+    // Storage can be switched off entirely; there is then nothing to purge.
+  }
+}
+
+/**
  * Write, and throw the local copy away only if the write actually landed.
  *
  * The draft exists so that staged work outlives the page. Clearing it the

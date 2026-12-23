@@ -16,6 +16,16 @@ function fakeStorage({ throws = false } = {}) {
       if (throws) throw new Error('denied');
       map.delete(k);
     },
+    // The indexed half of the Storage interface, which is how code that has to
+    // find keys by shape rather than by name walks it.
+    get length() {
+      if (throws) throw new Error('denied');
+      return map.size;
+    },
+    key: (i) => {
+      if (throws) throw new Error('denied');
+      return [...map.keys()][i] ?? null;
+    },
   };
 }
 
@@ -24,6 +34,8 @@ export default async function run({
   saveDraft,
   clearDraft,
   commitDraft,
+  ballotDraftKey,
+  purgeLegacyBallotDrafts,
   draftSize,
   totalUnsaved,
   HISTORY_DRAFT,
@@ -102,5 +114,36 @@ export default async function run({
     }
     check('a write that throws is not swallowed here', threw, true);
     check('and it keeps the work too', draftSize(loadDraft(BROWSE_DRAFT)), 1);
+  });
+
+  suite('draft: a ballot draft cannot be filed under another year', () => {
+    globalThis.localStorage = fakeStorage();
+
+    const k2025 = ballotDraftKey(2025, 'me');
+    const k2026 = ballotDraftKey(2026, 'me');
+    check('each year gets its own name', k2025 === k2026, false);
+    check('so does each person', ballotDraftKey(2025, 'her') === k2025, false);
+
+    // The old build could write 2026's entries under 2025's name, and the next
+    // load then showed that draft instead of the saved 2025 ballot. Those
+    // drafts are indistinguishable from real work, so the name was changed to
+    // retire them rather than trust them.
+    check('the name is not the one that build used', k2025.startsWith('movies.ballot.v2.'), true);
+
+    saveDraft(k2025, { 'best-picture': { winner: { title: 'kept' } } });
+    localStorage.setItem('movies.ballot.2025.me', JSON.stringify({ a: { winner: {} } }));
+    localStorage.setItem('movies.ballot.2026.her', JSON.stringify({ b: { winner: {} } }));
+
+    purgeLegacyBallotDrafts();
+
+    check('a draft under the old name is gone', localStorage.getItem('movies.ballot.2025.me'), null);
+    check('every old-name draft is gone', localStorage.getItem('movies.ballot.2026.her'), null);
+    check('the current draft survives', draftSize(loadDraft(k2025)), 1);
+    check('with its contents intact', loadDraft(k2025)['best-picture'].winner.title, 'kept');
+
+    // The staging tabs keep their own drafts; the purge is not theirs to touch.
+    saveDraft(HISTORY_DRAFT, { x: { date: '2024-01-01' } });
+    purgeLegacyBallotDrafts();
+    check('history is left alone', draftSize(loadDraft(HISTORY_DRAFT)), 1);
   });
 }
