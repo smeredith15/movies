@@ -24,9 +24,22 @@
     },
     "scariest": {
       "winner": {
-        "movieId": null,
-        "writeIn": ""
-      }
+        "movieId": "weapons-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "dangerous-animals-2025"
+        },
+        {
+          "movieId": "sinners-2025"
+        },
+        {
+          "movieId": "mountainhead-2025"
+        },
+        {
+          "movieId": "i-know-what-you-did-last-summer-2025"
+        }
+      ]
     },
     "least-favorite": {
       "winner": {
@@ -61,7 +74,527 @@
           "movieId": "the-secret-agent-2025"
         }
       ]
+    },
+    "best-actress": {
+      "winner": {
+        "person": "Emma Stone",
+        "movieId": "bugonia-2025"
+      },
+      "mentions": [
+        {
+          "person": "Jessie Buckley",
+          "movieId": "hamnet-2025"
+        },
+        {
+          "person": "Eva Victor",
+          "movieId": "sorry-baby-2025"
+        },
+        {
+          "person": "Gwyneth Paltrow",
+          "movieId": "marty-supreme-2025"
+        },
+        {
+          "person": "Ana Sophia Heger",
+          "movieId": "she-rides-shotgun-2025"
+        }
+      ]
+    },
+    "strangest-role-for-a-familiar-actor": {
+      "winner": {
+        "person": "Liam Neeson",
+        "movieId": "the-naked-gun-2025"
+      },
+      "mentions": [
+        {
+          "person": "Brett Goldstein",
+          "movieId": "all-of-you-2025"
+        },
+        {
+          "person": "Margot Robbie",
+          "movieId": "a-big-bold-beautiful-journey-2025"
+        },
+        {
+          "person": "Thomasin McKenzie",
+          "movieId": "fackham-hall-2025"
+        },
+        {
+          "person": "Tony Hale",
+          "movieId": "sketch-2025"
+        }
+      ]
+    },
+    "best-kids-movie": {
+      "winner": {
+        "movieId": "pixar-s-elio-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "zootopia-2-2025"
+        },
+        {
+          "movieId": "kpop-demon-hunters-2025"
+        },
+        {
+          "movieId": "lilo-stitch-2025"
+        },
+        {
+          "movieId": "how-to-train-your-dragon-2025"
+        }
+      ]
+    },
+    "funniest": {
+      "winner": {
+        "movieId": "the-naked-gun-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "fackham-hall-2025"
+        },
+        {
+          "movieId": "friendship-2025"
+        },
+        {
+          "movieId": "good-fortune-2025"
+        },
+        {
+          "movieId": "the-day-the-earth-blew-up-a-looney-tunes-movie-2025"
+        }
+      ]
+    },
+    "saddest": {
+      "winner": {
+        "movieId": "she-rides-shotgun-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "code-3-2025"
+        },
+        {
+          "movieId": "train-dreams-2025"
+        },
+        {
+          "movieId": "sorry-baby-2025"
+        },
+        {
+          "movieId": "hamnet-2025"
+        }
+      ]
+    },
+    "best-original-song": {
+      "winner": {
+        "movieId": "sinners-2025",
+        "text": "Montage"
+      },
+      "mentions": [
+        {
+          "movieId": "kpop-demon-hunters-2025",
+          "text": "Golden"
+        },
+        {
+          "movieId": "snow-white-2025",
+          "text": "Princess Problems"
+        },
+        {
+          "movieId": "fackham-hall-2025",
+          "text": "Palace with my Willy"
+        },
+        {
+          "movieId": "wicked-for-good-2025",
+          "text": "Girl in the Bubble"
+        }
+      ]
+    },
+    "best-scene": {
+      "winner": {
+        "movieId": "bugonia-2025",
+        "text": "End montage"
+      },
+      "mentions": [
+        {
+          "movieId": "one-battle-after-another-2025",
+          "text": "Pulled Over"
+        },
+        {
+          "movieId": "mountainhead-2025",
+          "text": "Should we kill Jeff"
+        },
+        {
+          "movieId": "psycho-therapy-2025",
+          "text": "General Custer"
+        },
+        {
+          "movieId": "the-day-the-earth-blew-up-a-looney-tunes-movie-2025",
+          "text": "Daffy throws ass"
+        }
+      ]
+    },
+    "best-animal": {
+      "winner": {
+        "movieId": "lilo-stitch-2025",
+        "text": "Stitch"
+      },
+      "mentions": [
+        {
+          "movieId": "superman-2025",
+          "text": "Krypto"
+        },
+        {
+          "movieId": "sorry-baby-2025",
+          "text": "I got a cat"
+        },
+        {
+          "movieId": "caught-stealing-2025",
+          "text": "cat"
+        },
+        {
+          "movieId": "how-to-train-your-dragon-2025",
+          "text": "Toothless"
+        }
+      ]
+    },
+    "favorite-character": {
+      "winner": {
+        "person": "Gabriel",
+        "movieId": "good-fortune-2025"
+      },
+      "mentions": [
+        {
+          "person": "Sensei Sergio St. Carlos",
+          "movieId": "one-battle-after-another-2025"
+        },
+        {
+          "person": "Teddy",
+          "movieId": "bugonia-2025"
+        },
+        {
+          "person": "Bob",
+          "movieId": "one-battle-after-another-2025"
+        },
+        {
+          "person": "Marty Mauser",
+          "movieId": "marty-supreme-2025"
+        }
+      ]
+    },
+    "least-favorite-character": {
+      "winner": {
+        "person": "Gladys",
+        "movieId": "weapons-2025"
+      },
+      "mentions": [
+        {
+          "person": "Scally",
+          "movieId": "the-surfer-2025"
+        },
+        {
+          "person": "Russ",
+          "movieId": "caught-stealing-2025"
+        },
+        {
+          "person": "Venis Parish",
+          "movieId": "mountainhead-2025"
+        },
+        {
+          "person": "Dick Cheney",
+          "movieId": "warfare-2025"
+        }
+      ]
+    },
+    "most-unique": {
+      "winner": {
+        "movieId": "a-house-of-dynamite-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "companion-2025"
+        },
+        {
+          "movieId": "psycho-therapy-2025"
+        },
+        {
+          "movieId": "anaconda-2025"
+        },
+        {
+          "movieId": "sketch-2025"
+        }
+      ]
+    },
+    "biggest-twist": {
+      "winner": {
+        "movieId": "bugonia-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "eddington-2025"
+        },
+        {
+          "movieId": "novocaine-2025"
+        },
+        {
+          "movieId": "honey-don-t-2025"
+        },
+        {
+          "movieId": "companion-2025"
+        }
+      ]
+    },
+    "most-pleasantly-surprised-by": {
+      "winner": {
+        "movieId": "train-dreams-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "thunderbolts-2025"
+        },
+        {
+          "movieId": "dangerous-animals-2025"
+        },
+        {
+          "movieId": "honey-don-t-2025"
+        },
+        {
+          "movieId": "roofman-2025"
+        }
+      ]
+    },
+    "most-thought-i-d-like-more": {
+      "winner": {
+        "movieId": "mickey-17-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "eephus-2025"
+        },
+        {
+          "movieId": "kpop-demon-hunters-2025"
+        },
+        {
+          "movieId": "the-woman-in-cabin-10-2025"
+        }
+      ]
+    },
+    "most-overrated": {
+      "winner": {
+        "movieId": "black-bag-2025"
+      }
+    },
+    "most-underrated": {
+      "winner": {
+        "movieId": "springsteen-deliver-me-from-nowhere-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "snow-white-2025"
+        },
+        {
+          "movieId": "mountainhead-2025"
+        },
+        {
+          "movieId": "captain-america-brave-new-world-2025"
+        },
+        {
+          "movieId": "honey-don-t-2025"
+        }
+      ]
+    },
+    "probably-didn-t-get-it": {
+      "winner": {
+        "movieId": "a-big-bold-beautiful-journey-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "the-amateur-2025"
+        },
+        {
+          "movieId": "sinners-2025"
+        },
+        {
+          "movieId": "the-secret-agent-2025"
+        },
+        {
+          "movieId": "warfare-2025"
+        }
+      ]
+    },
+    "most-want-a-sequel": {
+      "winner": {
+        "movieId": "caught-stealing-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "marty-supreme-2025"
+        },
+        {
+          "movieId": "the-housemaid-2025"
+        },
+        {
+          "movieId": "one-battle-after-another-2025"
+        },
+        {
+          "movieId": "weapons-2025"
+        }
+      ]
+    },
+    "most-want-to-know-more-about": {
+      "winner": {
+        "movieId": "nuremberg-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "a-house-of-dynamite-2025"
+        },
+        {
+          "movieId": "f1-the-movie-2025"
+        },
+        {
+          "movieId": "the-secret-agent-2025"
+        },
+        {
+          "movieId": "roofman-2025"
+        }
+      ]
+    },
+    "most-want-to-rewatch": {
+      "winner": {
+        "movieId": "bugonia-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "marty-supreme-2025"
+        },
+        {
+          "movieId": "thunderbolts-2025"
+        },
+        {
+          "movieId": "the-naked-gun-2025"
+        },
+        {
+          "movieId": "one-battle-after-another-2025"
+        }
+      ]
+    },
+    "most-thought-we-d-seebut-didn-t": {
+      "winner": {
+        "movieId": "sentimental-value-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "black-phone-2-2025"
+        },
+        {
+          "movieId": "no-other-choice-2025"
+        },
+        {
+          "movieId": "ballad-of-a-small-player-2025"
+        },
+        {
+          "movieId": "if-i-had-legs-i-d-kick-you-2025"
+        }
+      ]
+    },
+    "custom-1": {
+      "name": "Strategic Car Crashes",
+      "winner": {
+        "movieId": "f1-the-movie-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "caught-stealing-2025"
+        },
+        {
+          "movieId": "marty-supreme-2025"
+        },
+        {
+          "movieId": "one-battle-after-another-2025"
+        },
+        {
+          "movieId": "death-of-a-unicorn-2025"
+        }
+      ]
+    },
+    "custom-2": {
+      "name": "Eat the Rich",
+      "winner": {
+        "movieId": "one-battle-after-another-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "bugonia-2025"
+        },
+        {
+          "movieId": "the-running-man-2025"
+        },
+        {
+          "movieId": "mountainhead-2025"
+        },
+        {
+          "movieId": "good-fortune-2025"
+        }
+      ]
+    },
+    "custom-3": {
+      "name": "Snubs",
+      "winner": {
+        "movieId": "sorry-baby-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "wicked-for-good-2025"
+        },
+        {
+          "movieId": "springsteen-deliver-me-from-nowhere-2025"
+        },
+        {
+          "movieId": "is-this-thing-on-2025"
+        },
+        {
+          "movieId": "nuremberg-2025"
+        }
+      ]
+    },
+    "custom-4": {
+      "name": "Unexpected Deaths",
+      "type": "character",
+      "winner": {
+        "person": "Mae West",
+        "movieId": "one-battle-after-another-2025"
+      },
+      "mentions": [
+        {
+          "person": "Zsa-zsa Korda",
+          "movieId": "the-phoenician-scheme-2025"
+        },
+        {
+          "person": "Marcelo Alves / Armando Solimões / Fernando Solimões",
+          "movieId": "the-secret-agent-2025"
+        },
+        {
+          "person": "Teddy",
+          "movieId": "bugonia-2025"
+        }
+      ]
+    },
+    "custom-5": {
+      "name": "Weird that it happened twice",
+      "type": "free",
+      "winner": {
+        "text": "Benicio del Toro thinks beer can't get you drunk (Phoenician Scheme, One Battle)"
+      },
+      "mentions": [
+        {
+          "text": "Questions of paternity (One Battle, Phoenician Scheme)"
+        },
+        {
+          "text": "Get me off this planet (Elio, Bugonia)"
+        },
+        {
+          "text": "Dropkick Murphys (A Working Man, Sinners)"
+        },
+        {
+          "text": "Spoof comedies (Naked Gun, Fackham Hall)"
+        }
+      ]
     }
   },
-  "updatedAt": "2026-12-23T00:52:43.530Z"
+  "updatedAt": "2026-12-23T01:11:56.412Z"
 }
