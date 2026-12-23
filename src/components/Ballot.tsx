@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CatalogMovie, Config, EligibilityOverride, Person, Watch } from '../lib/types';
 import {
   buildPool,
@@ -19,7 +19,14 @@ import {
 import { loadCatalog } from '../lib/store';
 import { exactMatch, type PickOption } from '../lib/pickOptions';
 import { Picker } from './Picker';
-import { commitDraft, loadDraft, saveDraft } from '../lib/draft';
+import {
+  ballotDraftKey,
+  clearDraft,
+  commitDraft,
+  loadDraft,
+  purgeLegacyBallotDrafts,
+  saveDraft,
+} from '../lib/draft';
 
 const MENTION_SLOTS = 4;
 
@@ -75,11 +82,26 @@ export function Ballot({
   const [openId, setOpenId] = useState<string | null>(null);
   const [cast, setCast] = useState<CastOption[] | null>(null);
 
-  const draftKey = `movies.ballot.${year}.${whoami ?? 'anon'}`;
+  const draftKey = ballotDraftKey(year, whoami ?? 'anon');
   const [entries, setEntries] = useState<Record<string, CategoryBallot>>({});
+  /**
+   * Which draft key `entries` were actually loaded for. The key carries the
+   * year, so on a year change the persist effect below fires with the new key
+   * while `entries` still holds the previous year's ballot. Writing then filed
+   * one year's entries under another year's name, and the next load preferred
+   * that draft over the saved ballot — which is how a full ballot came back
+   * empty and stayed empty through every refresh.
+   */
+  const loadedFor = useRef<string | null>(null);
+  const [fromDraft, setFromDraft] = useState(false);
+
+  useEffect(() => {
+    purgeLegacyBallotDrafts();
+  }, []);
 
   useEffect(() => {
     let live = true;
+    loadedFor.current = null;
     setCategories(null);
     setCatalog(null);
     setCast(null);
@@ -98,7 +120,10 @@ export function Ballot({
         setExtras(ex);
         setSaved(ballot);
         const draft = loadDraft<CategoryBallot>(draftKey);
-        setEntries(Object.keys(draft).length ? draft : (ballot?.entries ?? {}));
+        const hasDraft = Object.keys(draft).length > 0;
+        loadedFor.current = draftKey;
+        setFromDraft(hasDraft);
+        setEntries(hasDraft ? draft : (ballot?.entries ?? {}));
       })
       .catch((e) => live && setError(e instanceof Error ? e.message : String(e)));
 
@@ -108,8 +133,9 @@ export function Ballot({
   }, [year, whoami, draftKey]);
 
   useEffect(() => {
-    if (categories) saveDraft(draftKey, entries);
-  }, [entries, draftKey, categories]);
+    // Only ever under the key these entries were loaded for — see `loadedFor`.
+    if (loadedFor.current === draftKey) saveDraft(draftKey, entries);
+  }, [entries, draftKey]);
 
   const pool = useMemo(
     () =>
@@ -140,6 +166,13 @@ export function Ballot({
     setEntries((e) => ({ ...e, [categoryId]: { ...e[categoryId], ...patch } }));
 
   const dirty = JSON.stringify(entries) !== JSON.stringify(saved?.entries ?? {});
+
+  /** Throw the local copy away and go back to what is actually saved. */
+  function discardDraft() {
+    clearDraft(draftKey);
+    setEntries(saved?.entries ?? {});
+    setFromDraft(false);
+  }
 
   async function save() {
     if (!whoami) return;
@@ -212,6 +245,15 @@ export function Ballot({
             </button>
           )}
         </div>
+
+        {fromDraft && saved && dirty && (
+          <div className="banner warn" style={{ marginTop: 12, marginBottom: 0 }}>
+            You are looking at unsaved changes kept in this browser, not your saved {year} ballot.{' '}
+            <button className="ghost small" onClick={discardDraft}>
+              Discard them and show the saved ballot
+            </button>
+          </div>
+        )}
 
         {saveFailed && (
           <div className="banner error" style={{ marginTop: 12, marginBottom: 0 }}>
