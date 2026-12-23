@@ -19,10 +19,11 @@ function fakeStorage({ throws = false } = {}) {
   };
 }
 
-export default function run({
+export default async function run({
   loadDraft,
   saveDraft,
   clearDraft,
+  commitDraft,
   draftSize,
   totalUnsaved,
   HISTORY_DRAFT,
@@ -78,5 +79,28 @@ export default function run({
     check('so is a stored null', draftSize(loadDraft(HISTORY_DRAFT)), 0);
     globalThis.localStorage.setItem(HISTORY_DRAFT, '[1,2,3]');
     check('and an array, which is not a draft', draftSize(loadDraft(HISTORY_DRAFT)), 0);
+  });
+
+  await suite('draft: a refused write keeps the work', async () => {
+    globalThis.localStorage = fakeStorage();
+    saveDraft(HISTORY_DRAFT, { a: entry('2024-01-01') });
+
+    check('a refused write leaves the draft alone', await commitDraft(HISTORY_DRAFT, async () => false), false);
+    check('and the staged row is still there', draftSize(loadDraft(HISTORY_DRAFT)), 1);
+
+    check('a write that landed reports so', await commitDraft(HISTORY_DRAFT, async () => true), true);
+    check('and only then is the draft cleared', draftSize(loadDraft(HISTORY_DRAFT)), 0);
+
+    saveDraft(BROWSE_DRAFT, { b: { seen: true } });
+    let threw = false;
+    try {
+      await commitDraft(BROWSE_DRAFT, async () => {
+        throw new Error('network');
+      });
+    } catch {
+      threw = true;
+    }
+    check('a write that throws is not swallowed here', threw, true);
+    check('and it keeps the work too', draftSize(loadDraft(BROWSE_DRAFT)), 1);
   });
 }

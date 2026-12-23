@@ -101,15 +101,26 @@ export default function App() {
     [snap, config]
   );
 
-  /** Every mutation goes through here: optimistic local update, then a merged write. */
-  async function mutate(run: () => Promise<void>) {
+  /**
+   * Every mutation goes through here: optimistic local update, then a merged
+   * write.
+   *
+   * Returns whether the write actually landed. It has to: this catches, so a
+   * caller that only awaits it cannot tell a refused token from a successful
+   * commit, and a caller that then throws away its local draft loses the work
+   * for good. The banner it raises sits at the top of the page, which on a
+   * long tab is nowhere near the button that was pressed.
+   */
+  async function mutate(run: () => Promise<void>): Promise<boolean> {
     setBusy(true);
     setError(null);
     try {
       await run();
       await refresh();
+      return true;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
+      return false;
     } finally {
       setBusy(false);
     }

@@ -34,7 +34,7 @@ export function BulkEntry({
   busy,
 }: {
   config: Config;
-  onSave: (watches: Watch[]) => Promise<void>;
+  onSave: (watches: Watch[]) => Promise<boolean>;
   busy: boolean;
 }) {
   const today = new Date().toISOString().slice(0, 10);

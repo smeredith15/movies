@@ -3,7 +3,7 @@ import type { AddedMovie } from '../lib/added';
 import type { Config, Picker, StagedWatch, Venue, Watch } from '../lib/types';
 import { newId } from '../lib/store';
 import { loadSeen, type SeenMovie } from '../lib/seen';
-import { HISTORY_DRAFT, clearDraft, loadDraft, saveDraft } from '../lib/draft';
+import { HISTORY_DRAFT, clearDraft, commitDraft, loadDraft, saveDraft } from '../lib/draft';
 import { AddMovie } from './AddMovie';
 import { ballotStatus, defaultBallotChoice } from '../../shared/eligibility.js';
 import { isAttributed, pickerLabel } from '../lib/people';
@@ -48,9 +48,9 @@ export function History({
   watches: Watch[];
   added: AddedMovie[];
   config: Config;
-  onSaveMany: (ws: Watch[]) => Promise<void>;
+  onSaveMany: (ws: Watch[]) => Promise<boolean>;
   onDelete: (w: Watch) => void;
-  onAddMovie: (m: AddedMovie) => Promise<void>;
+  onAddMovie: (m: AddedMovie) => Promise<boolean>;
   canEdit: boolean;
   busy: boolean;
 }) {
@@ -170,24 +170,25 @@ export function History({
   const ready = Object.entries(staged).filter(([key]) => rowByKey.has(key));
 
   async function save() {
-    await onSaveMany(
-      ready.map(([key, v]) => {
-        const row = rowByKey.get(key)!;
-        return {
-          id: row.watch?.id ?? newId('w'),
-          date: v.date,
-          title: row.title,
-          movieId: row.movieId,
-          venue: v.venue,
-          picker: v.picker,
-          consumesTurn: isAttributed(v.picker),
-          ...(v.onBallot === undefined ? {} : { onBallot: v.onBallot }),
-          note: row.watch?.note,
-        };
-      })
+    const ok = await commitDraft(HISTORY_DRAFT, () =>
+      onSaveMany(
+        ready.map(([key, v]) => {
+          const row = rowByKey.get(key)!;
+          return {
+            id: row.watch?.id ?? newId('w'),
+            date: v.date,
+            title: row.title,
+            movieId: row.movieId,
+            venue: v.venue,
+            picker: v.picker,
+            consumesTurn: isAttributed(v.picker),
+            ...(v.onBallot === undefined ? {} : { onBallot: v.onBallot }),
+            note: row.watch?.note,
+          };
+        })
+      )
     );
-    setStaged({});
-    clearDraft(HISTORY_DRAFT);
+    if (ok) setStaged({});
   }
 
   if (seen === null) {

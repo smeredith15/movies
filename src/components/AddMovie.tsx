@@ -19,7 +19,7 @@ export function AddMovie({
   busy,
 }: {
   existingIds: Set<string>;
-  onAdd: (movie: AddedMovie) => Promise<void>;
+  onAdd: (movie: AddedMovie) => Promise<boolean>;
   busy: boolean;
 }) {
   const [open, setOpen] = useState(false);

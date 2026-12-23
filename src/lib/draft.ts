@@ -40,6 +40,28 @@ export function clearDraft(key: string) {
   saveDraft(key, {});
 }
 
+/**
+ * Write, and throw the local copy away only if the write actually landed.
+ *
+ * The draft exists so that staged work outlives the page. Clearing it the
+ * moment a save *returns* defeats that, because the app's writes report
+ * failure by resolving false rather than by throwing: a refused token then
+ * left the page claiming "Saved", nothing committed, and the one copy that
+ * would have survived a refresh already deleted. A filled-in ballot came back
+ * empty that way.
+ *
+ * Every tab that stages edits goes through here, so the rule lives in one
+ * place instead of being remembered at each call site.
+ */
+export async function commitDraft(
+  key: string,
+  write: () => Promise<boolean>
+): Promise<boolean> {
+  const ok = await write();
+  if (ok) clearDraft(key);
+  return ok;
+}
+
 export const draftSize = <T,>(draft: Draft<T>) => Object.keys(draft).length;
 
 /** Everything staged anywhere, for the marker in the tab bar. */

@@ -26,7 +26,7 @@ export function RecentPicks({
   onUpdate: (w: Watch) => void;
   onDelete: (w: Watch) => void;
   /** Renumbers a whole day, so it saves several records rather than one. */
-  onReorder: (ws: Watch[]) => Promise<void>;
+  onReorder: (ws: Watch[]) => Promise<boolean>;
   canEdit: boolean;
   busy: boolean;
   limit?: number;

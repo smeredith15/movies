@@ -13,7 +13,7 @@ export function AdjustmentPanel({
 }: {
   config: Config;
   adjustments: Adjustment[];
-  onAdd: (a: Adjustment) => Promise<void>;
+  onAdd: (a: Adjustment) => Promise<boolean>;
   onDelete: (a: Adjustment) => void;
   canEdit: boolean;
   busy: boolean;
