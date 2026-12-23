@@ -66,9 +66,9 @@ export function Ratings({
   watches: Watch[];
   canEdit: boolean;
   busy: boolean;
-  onSaveRating: (r: FilmRating) => Promise<void>;
-  onDeleteRating: (r: FilmRating) => Promise<void>;
-  onSaveConfig: (c: Config) => Promise<void>;
+  onSaveRating: (r: FilmRating) => Promise<boolean>;
+  onDeleteRating: (r: FilmRating) => Promise<boolean>;
+  onSaveConfig: (c: Config) => Promise<boolean>;
 }) {
   const [ratings, setRatings] = useState<FilmRating[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -260,14 +260,14 @@ export function Ratings({
           canEdit={canEdit}
           busy={busy}
           onSave={async () => {
-            await onSaveRating(draft);
-            setDraft(null);
+            // Closing the form on a refused write would throw away a rating
+            // you just filled in, so the form stays open and the banner says why.
+            if (await onSaveRating(draft)) setDraft(null);
           }}
           onDelete={
             list.some((r) => r.id === draft.id)
               ? async () => {
-                  await onDeleteRating(draft);
-                  setDraft(null);
+                  if (await onDeleteRating(draft)) setDraft(null);
                 }
               : null
           }

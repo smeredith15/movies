@@ -97,7 +97,7 @@ runAdditions(await import(pathToFileURL(resolve(ROOT, 'shared/additions.js')).hr
 runIndex(catalogIndex);
 runCategories();
 runEntryTypes();
-runDraft(draft);
+await runDraft(draft);
 runAdded(added);
 runMarks(marks);
 runBrowse(browse);

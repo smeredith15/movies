@@ -5,7 +5,7 @@ import type { CatalogAddition } from '../lib/additions';
 import { dispatchCatalogRefresh, isNewRun, latestCatalogRun, runProgress } from '../lib/github';
 import { loadCatalog, newId } from '../lib/store';
 import { applyMark, type Mark, type Marks } from '../lib/marks';
-import { BROWSE_DRAFT, clearDraft, draftSize, loadDraft, saveDraft } from '../lib/draft';
+import { BROWSE_DRAFT, clearDraft, commitDraft, draftSize, loadDraft, saveDraft } from '../lib/draft';
 import { watchFallsInSeason } from '../../shared/eligibility.js';
 import { additionId, parseTmdbId } from '../../shared/additions.js';
 
@@ -74,11 +74,12 @@ export function Browse({
   overrides: EligibilityOverride[];
   marks: Marks;
   watches: Watch[];
-  onSaveMarks: (changes: Marks) => Promise<void>;
-  onSaveWatches: (add: Watch[], removeIds: string[]) => Promise<void>;
-  onOverride: (movieId: string, patch: OverridePatch | null) => Promise<void>;
+  onSaveMarks: (changes: Marks) => Promise<boolean>;
+  onSaveWatches: (add: Watch[], removeIds: string[]) => Promise<boolean>;
+  onOverride: (movieId: string, patch: OverridePatch | null) => Promise<boolean>;
   onPin: (movieId: string, patch: OverridePatch) => Promise<void>;
   /** Records a film no source listed, to be built by the next run. */
+  /** Throws rather than reporting: Browse must know before it dispatches. */
   onAdd: (addition: CatalogAddition) => Promise<void>;
   canEdit: boolean;
   busy: boolean;
@@ -222,10 +223,12 @@ export function Browse({
       }
     }
 
-    await onSaveMarks(changes);
-    if (addWatches.length || dropWatches.length) await onSaveWatches(addWatches, dropWatches);
-    setStaged({});
-    clearDraft(BROWSE_DRAFT);
+    const ok = await commitDraft(BROWSE_DRAFT, async () => {
+      if (!(await onSaveMarks(changes))) return false;
+      if (!addWatches.length && !dropWatches.length) return true;
+      return onSaveWatches(addWatches, dropWatches);
+    });
+    if (ok) setStaged({});
   }
 
   /**
@@ -625,7 +628,7 @@ function Details({
 }: {
   movie: CatalogMovie;
   override?: EligibilityOverride;
-  onOverride: (movieId: string, patch: OverridePatch | null) => Promise<void>;
+  onOverride: (movieId: string, patch: OverridePatch | null) => Promise<boolean>;
   onResolve: (movie: CatalogMovie, patch: OverridePatch) => Promise<void>;
   resolving: boolean;
   canEdit: boolean;

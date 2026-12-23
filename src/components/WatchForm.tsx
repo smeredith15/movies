@@ -11,7 +11,7 @@ export function WatchForm({
   busy,
 }: {
   config: Config;
-  onAdd: (w: Watch) => Promise<void>;
+  onAdd: (w: Watch) => Promise<boolean>;
   busy: boolean;
 }) {
   const [date, setDate] = useState(today);

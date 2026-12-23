@@ -9,7 +9,7 @@ export function Settings({
   busy,
 }: {
   config: Config;
-  onSaveConfig: (c: Config) => Promise<void>;
+  onSaveConfig: (c: Config) => Promise<boolean>;
   onIdentityChange: () => void;
   busy: boolean;
 }) {

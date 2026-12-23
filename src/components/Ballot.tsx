@@ -19,7 +19,7 @@ import {
 import { loadCatalog } from '../lib/store';
 import { exactMatch, type PickOption } from '../lib/pickOptions';
 import { Picker } from './Picker';
-import { clearDraft, loadDraft, saveDraft } from '../lib/draft';
+import { commitDraft, loadDraft, saveDraft } from '../lib/draft';
 
 const MENTION_SLOTS = 4;
 
@@ -62,14 +62,16 @@ export function Ballot({
   overrides: EligibilityOverride[];
   canEdit: boolean;
   busy: boolean;
-  onSave: (ballot: BallotData) => Promise<void>;
-  onMutate: (run: () => Promise<void>) => Promise<void>;
+  /** Resolves false when the write was refused; the draft is kept then. */
+  onSave: (ballot: BallotData) => Promise<boolean>;
+  onMutate: (run: () => Promise<void>) => Promise<boolean>;
 }) {
   const [categories, setCategories] = useState<BallotCategory[] | null>(null);
   const [catalog, setCatalog] = useState<CatalogMovie[] | null>(null);
   const [extras, setExtras] = useState<BallotExtras>({});
   const [saved, setSaved] = useState<BallotData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [cast, setCast] = useState<CastOption[] | null>(null);
 
@@ -141,14 +143,15 @@ export function Ballot({
 
   async function save() {
     if (!whoami) return;
-    await onSave({
-      year,
-      person: whoami,
-      submitted: saved?.submitted ?? false,
-      entries,
-    });
+    setSaveFailed(false);
+    const ok = await commitDraft(draftKey, () =>
+      onSave({ year, person: whoami, submitted: saved?.submitted ?? false, entries })
+    );
+    if (!ok) {
+      setSaveFailed(true);
+      return;
+    }
     setSaved({ year, person: whoami, submitted: saved?.submitted ?? false, entries });
-    clearDraft(draftKey);
   }
 
   if (!whoami) {
@@ -210,6 +213,14 @@ export function Ballot({
           )}
         </div>
 
+        {saveFailed && (
+          <div className="banner error" style={{ marginTop: 12, marginBottom: 0 }}>
+            That did not save — the reason is in the banner at the top of the page. Your entries are
+            still here and still kept in this browser, so nothing is lost: fix the problem and press
+            Save again.
+          </div>
+        )}
+
         {pool.length === 0 && (
           <div className="banner warn" style={{ marginTop: 12, marginBottom: 0 }}>
             Nothing is eligible for {year} yet.{' '}
@@ -226,10 +237,11 @@ export function Ballot({
             pool={pool}
             busy={busy}
             onAdd={async (id, title) => {
-              await onMutate(async () => {
+              const ok = await onMutate(async () => {
                 await saveExtras(year, { added: [id] }, `Add ${title} to the ${year} ballot`);
               });
-              setExtras(await loadExtras());
+              if (ok) setExtras(await loadExtras());
+              return ok;
             }}
           />
         )}
@@ -542,7 +554,7 @@ function PoolFixup({
   catalog: CatalogMovie[];
   pool: PoolMovie[];
   busy: boolean;
-  onAdd: (id: string, title: string) => Promise<void>;
+  onAdd: (id: string, title: string) => Promise<boolean>;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
