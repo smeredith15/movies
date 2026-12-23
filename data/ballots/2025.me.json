@@ -1,0 +1,43 @@
+{
+  "year": 2025,
+  "person": "me",
+  "submitted": false,
+  "entries": {
+    "favorite": {
+      "mentions": [
+        {
+          "movieId": "one-battle-after-another-2025"
+        },
+        {
+          "movieId": "sinners-2025"
+        },
+        {
+          "movieId": "marty-supreme-2025"
+        },
+        {
+          "movieId": "caught-stealing-2025"
+        }
+      ],
+      "winner": {
+        "movieId": "bugonia-2025"
+      }
+    },
+    "scariest": {
+      "winner": {
+        "movieId": null,
+        "writeIn": ""
+      }
+    },
+    "least-favorite": {
+      "winner": {
+        "movieId": "a-big-bold-beautiful-journey-2025"
+      },
+      "mentions": [
+        {
+          "movieId": "the-monkey-2025"
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-23T00:47:03.127Z"
+}
