@@ -37,7 +37,31 @@
           "movieId": "the-monkey-2025"
         }
       ]
+    },
+    "best-actor": {
+      "winner": {
+        "person": "Jesse Plemons",
+        "movieId": "bugonia-2025"
+      },
+      "mentions": [
+        {
+          "person": "Timothée Chalamet",
+          "movieId": "marty-supreme-2025"
+        },
+        {
+          "person": "Michael B. Jordan",
+          "movieId": "sinners-2025"
+        },
+        {
+          "person": "Leonardo DiCaprio",
+          "movieId": "one-battle-after-another-2025"
+        },
+        {
+          "person": "Wagner Moura",
+          "movieId": "the-secret-agent-2025"
+        }
+      ]
     }
   },
-  "updatedAt": "2026-12-23T00:47:03.127Z"
+  "updatedAt": "2026-12-23T00:52:43.530Z"
 }
